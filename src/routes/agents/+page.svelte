@@ -5,12 +5,32 @@
 	<meta property="og:description" content="AGENTS.md field guide. MCP and A2A are different jobs. FAF is persistent project DNA." />
 	<meta property="og:type" content="article" />
 	<meta property="og:url" content="https://faf.one/agents" />
-	<meta name="twitter:card" content="summary" />
+	<meta property="og:image" content="https://faf.one/agents/copilot-ladder.png" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:image" content="https://faf.one/agents/copilot-ladder.png" />
 	<meta name="twitter:title" content="AGENTS.md — The Field Guide" />
 	<meta name="twitter:description" content="What earns a line, what to cut, and the shape agents actually read." />
 </svelte:head>
 
 <main class="page">
+
+	<section class="film-hero" aria-label="The AGENTS.md ladder, seen in GitHub Copilot">
+		<figure class="ladder-film">
+			<video
+				src="/agents/copilot-ladder.mp4"
+				poster="/agents/copilot-ladder.png"
+				autoplay
+				loop
+				muted
+				playsinline
+				aria-label="GitHub Copilot's answer on each rung: NONE can't tell; GOOD gives name, build and test; BETTER adds the CI gate and the cargo test trap; BEST adds what the project is."
+			></video>
+		</figure>
+		<p class="film-hero-caption">
+			Same repo, same question, four context setups, in GitHub Copilot.
+			<a href="#copilot-ladder">How the test was run →</a>
+		</p>
+	</section>
 
 	<!-- Hop for AAIF / MCP / A2A further-reading. Field guide body stays AGENTS.md. Do not clobber /mcp. -->
 	<section class="mcp-section" id="mcp" aria-labelledby="hop-heading">
@@ -232,24 +252,13 @@ Conventional commits (feat: / fix: / test:). Branch off main; never commit to ma
 			<code>NONE</code> → <code>GOOD</code> → <strong><code>BETTER</code></strong> → <strong><code>BEST</code></strong>
 		</p>
 
-		<h3>The ladder, seen in GitHub Copilot</h3>
+		<h3 id="copilot-ladder">The ladder, seen in GitHub Copilot</h3>
 		<p>
 			Same repo, same question, four context setups: four copies of
 			<a href="https://github.com/Wolfe-Jam/mcp-better" target="_blank" rel="noopener">mcp-better</a> at one
 			commit, one per rung. In the GitHub Copilot app, a fresh session each:
 			<em>“Without opening or searching any files, what is this project and how do I build and test it?”</em>
 		</p>
-		<figure class="ladder-film">
-			<video
-				src="/agents/copilot-ladder.mp4"
-				poster="/agents/copilot-ladder.png"
-				autoplay
-				loop
-				muted
-				playsinline
-				aria-label="GitHub Copilot's answer on each rung: NONE can't tell; GOOD gives name, build and test; BETTER adds the CI gate and the cargo test trap; BEST adds what the project is."
-			></video>
-		</figure>
 		<ul>
 			<li><strong>NONE</strong>: couldn't tell what it is or how to build and test it.</li>
 			<li><strong>GOOD</strong>: the ten lines it was given (name, build, test).</li>
@@ -431,6 +440,23 @@ npx agents-md-facts --check    # fail if missing or stale</code></pre>
 	}
 	.ladder-film {
 		margin: 1.25rem 0 1rem;
+	}
+	/* The site-wide section rule adds 96px top and bottom; keep the top (clears the page buttons), drop the bottom. */
+	.page section.film-hero {
+		padding: var(--space-2xl) 0 0;
+		margin: 0 0 2rem;
+	}
+	.film-hero .ladder-film {
+		margin: 0 0 0.5rem;
+	}
+	.film-hero-caption {
+		margin: 0;
+		font-size: 0.95rem;
+		color: var(--faf-dark);
+	}
+	.film-hero-caption a {
+		color: var(--faf-cyan-text);
+		font-weight: 600;
 	}
 	.ladder-film video {
 		display: block;
