@@ -41,12 +41,14 @@
 		<h3>MCP / 7/28</h3>
 		<p>
 			<strong>mcp-better</strong> is the live <strong>7/28</strong> textbook server (protocol
-			<code>2026-07-28</code>): Rust · stdio foundation · Discover · stamped list cache.
-			On crates.io and the MCP Registry.
+			<code>2026-07-28</code>): Rust · stdio and Streamable HTTP · Discover · stamped list cache ·
+			mid-call confirmation (MRTR) · Skills over MCP · the official MCP conformance suite in CI.
+			On crates.io, npm and the MCP Registry.
 		</p>
 		<ul class="mcp-links">
 			<li><a href="https://github.com/Wolfe-Jam/mcp-better" target="_blank" rel="noopener">GitHub — mcp-better</a></li>
 			<li><a href="https://crates.io/crates/mcp-better" target="_blank" rel="noopener">crates.io — mcp-better</a></li>
+			<li><a href="https://www.npmjs.com/package/mcp-better" target="_blank" rel="noopener">npm — mcp-better</a></li>
 		</ul>
 		<p class="mcp-note">
 			FAF + MCP: <a href="/mcp">faf.one/mcp</a> — unchanged.
@@ -148,7 +150,7 @@
 		<p>Around 35 lines. Every line traces to a real command, a real file, or a real constraint — nothing invented:</p>
 		<pre><code># AGENTS.md — faf-cli
 
-CLI for the .faf context format. TypeScript (Bun runtime). Type: CLI tool.
+CLI for the .faf context format. TypeScript, built with Bun, runs on Node 22+. Type: CLI tool.
 
 ## Setup &amp; build
 bun install
@@ -228,6 +230,35 @@ Conventional commits (feat: / fix: / test:). Branch off main; never commit to ma
 		</div>
 		<p class="muted-note ladder-path">
 			<code>NONE</code> → <code>GOOD</code> → <strong><code>BETTER</code></strong> → <strong><code>BEST</code></strong>
+		</p>
+
+		<h3>The ladder, seen in GitHub Copilot</h3>
+		<p>
+			Same repo, same question, four context setups: four copies of
+			<a href="https://github.com/Wolfe-Jam/mcp-better" target="_blank" rel="noopener">mcp-better</a> at one
+			commit, one per rung. In the GitHub Copilot app, a fresh session each:
+			<em>“Without opening or searching any files, what is this project and how do I build and test it?”</em>
+		</p>
+		<figure class="ladder-film">
+			<video
+				src="/agents/copilot-ladder.mp4"
+				poster="/agents/copilot-ladder.png"
+				autoplay
+				loop
+				muted
+				playsinline
+				aria-label="GitHub Copilot's answer on each rung: NONE can't tell; GOOD gives name, build and test; BETTER adds the CI gate and the cargo test trap; BEST adds what the project is."
+			></video>
+		</figure>
+		<ul>
+			<li><strong>NONE</strong>: couldn't tell what it is or how to build and test it.</li>
+			<li><strong>GOOD</strong>: the ten lines it was given (name, build, test).</li>
+			<li><strong>BETTER</strong>: the full CI gate, and the trap: <code>cargo test</code> alone does not exercise the contract checks.</li>
+			<li><strong>BEST</strong>: all of that, plus what the project is. Asked who it's for, why it exists and what stage it's at, BEST answered from <code>project.faf</code>; BETTER worked it out from build docs and guessed the stage.</li>
+		</ul>
+		<p class="muted-note">
+			One run per rung, 2026-11-29, GitHub Copilot app 1.5.0. Each question had one model across all four rungs.
+			BEST's <code>project.faf</code> and agent files were written by faf-cli 8.13.0, with the goal and six W's confirmed by hand.
 		</p>
 
 		<h3>BETTER — author from repo facts</h3>
@@ -397,6 +428,16 @@ npx agents-md-facts --check    # fail if missing or stale</code></pre>
 	.ladder-wrap {
 		overflow-x: auto;
 		margin: 1.25rem 0 0.75rem;
+	}
+	.ladder-film {
+		margin: 1.25rem 0 1rem;
+	}
+	.ladder-film video {
+		display: block;
+		width: 100%;
+		height: auto;
+		border: 1px solid var(--faf-border);
+		border-radius: 8px;
 	}
 
 	.ladder-table {
