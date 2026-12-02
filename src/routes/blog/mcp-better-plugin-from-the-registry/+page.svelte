@@ -16,7 +16,7 @@ crates.io · npm · MCP Registry
 npx -y mcp-better@0.9.1 plugin <registry-name>
 
 Help guide what we build —
-Comments · suggestions · shares welcome.`;
+Comments · suggestions welcome.`;
 	const shareUrl = 'https://faf.one/blog/mcp-better-plugin-from-the-registry';
 	const xIntent = buildShareIntent({ text: shareText, url: shareUrl });
 </script>
@@ -119,12 +119,13 @@ Comments · suggestions · shares welcome.`;
 				</p>
 			</div>
 			<div class="terminal-block">
-				<code>cargo install mcp-better --version 0.9.1</code>
+				<code>cargo install mcp-better --version 0.9.1 --locked</code>
 				<code>npx --yes <NpmPkg name="mcp-better" version="0.9.1" /></code>
 			</div>
 			<p class="muted-note">
-				<strong>Two ways in.</strong> <code>cargo install</code> builds from source and needs Rust
-				1.88 or newer. <code>npx</code> downloads the release binary, so no toolchain is needed.
+				<strong>We are Cargo.</strong> <code>cargo install</code> is the install: it builds from
+				source and needs Rust 1.88 or newer. <code>npx</code> is the try path: it downloads the release
+				binary, so no toolchain is needed.
 			</p>
 		</section>
 
@@ -196,7 +197,10 @@ Comments · suggestions · shares welcome.`;
 				The first exits 0, the second exits 1, so CI can fail on it. Other differences are notes,
 				not drift. <code>--check</code> works on hand-written plugins too.
 			</p>
-			<p>What 0.9.1 fixed, after independent reviews ran 0.9.0 over tens of thousands of live registry entries:</p>
+			<p>
+				What 0.9.1 fixed, after independent reviews of 0.9.0, among them a 46,000-entry registry
+				sweep:
+			</p>
 			<ul>
 				<li>
 					<strong>Swapped packages are drift.</strong> Anything run before the package the registry
@@ -213,7 +217,7 @@ Comments · suggestions · shares welcome.`;
 				</li>
 			</ul>
 			<p>
-				Across the 500 latest registry entries (November 27): 497 plugins written, every file valid
+				0.9.0, across the 500 latest registry entries (November 27): 497 plugins written, every file valid
 				against the Agent Plugins schemas. The other 3 had nothing to start.
 			</p>
 		</section>
