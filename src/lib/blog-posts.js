@@ -5,6 +5,17 @@
 
 export const posts = [
 	{
+		slug: 'blog/mcp-better-plugin-from-the-registry',
+		title: 'A plugin from the registry',
+		version: 'mcp-better v0.9.1',
+		date: 'December 2, 2026',
+		timestamp: '2026-12-02',
+		excerpt:
+			'Plugins you can install as-is. One MCP Registry entry in, an Agent Plugins folder out, and --check says when the registry has moved on.',
+		emoji: '🧩',
+		category: 'Release'
+	},
+	{
 		slug: 'blog/mcp-context-card-1-10',
 		title: 'mcp-context-card 1.10',
 		date: 'November 28, 2026',
