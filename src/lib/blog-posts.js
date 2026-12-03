@@ -5,6 +5,18 @@
 
 export const posts = [
 	{
+		slug: 'blog/mcp-same-bytes',
+		title: 'The Same Bytes Edition',
+		version: 'faf-mcp v4.3.0 · claude-faf-mcp v7.3.1',
+		date: 'December 3, 2026',
+		timestamp: '2026-12-03',
+		excerpt:
+			'Both FAF MCP servers write what faf export and faf sync write: AGENTS.md carries the release gate and CI, CLAUDE.md imports AGENTS.md, and every file names the facts file as found.',
+		emoji: '🔁',
+		category: 'Release',
+		ticker: 'The Same Bytes Edition — faf-mcp and claude-faf-mcp write what the faf CLI writes'
+	},
+	{
 		slug: 'blog/mcp-better-plugin-from-the-registry',
 		title: 'A plugin from the registry',
 		version: 'mcp-better v0.9.1',
