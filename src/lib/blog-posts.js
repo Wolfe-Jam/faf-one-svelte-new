@@ -6,7 +6,7 @@
 export const posts = [
 	{
 		slug: 'blog/mcp-same-bytes',
-		title: 'The Same Bytes Edition',
+		title: 'The Same Bytes Edition — the MCP servers',
 		version: 'faf-mcp v4.3.0 · claude-faf-mcp v7.3.1',
 		date: 'December 3, 2026',
 		timestamp: '2026-12-03',

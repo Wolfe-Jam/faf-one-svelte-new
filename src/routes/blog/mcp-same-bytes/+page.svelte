@@ -4,7 +4,7 @@
 
 	const shareText = `🏁 Just shipped: faf-mcp v4.3.0 + claude-faf-mcp v7.3.1 — The Same Bytes Edition
 
-The FAF MCP servers now write exactly what the faf CLI writes.
+The FAF MCP servers now write what the faf CLI writes.
 
 AGENTS.md carries the release gate and CI; CLAUDE.md imports AGENTS.md.
 A legacy .faf or a project.faf one folder up is named as found.
@@ -104,10 +104,10 @@ Comments · suggestions welcome.`;
 				<p class="plain-label">In Plain English</p>
 				<p>
 					<strong>Old state.</strong> The MCP servers wrote AGENTS.md, CLAUDE.md and the other context
-					files with faf-cli's renderers, but not always with faf-cli's own calls. So their AGENTS.md
+					files with faf-cli's renderers, but not always with faf-cli's own calls. faf-mcp's AGENTS.md
 					missed the <strong>Before a release</strong> and <strong>CI</strong> sections faf-cli 8.13
-					added, a legacy <code>.faf</code> was named <code>project.faf</code>, and a number like
-					<code>2026.10</code> could come out as <code>2026.1</code>.
+					added. claude-faf-mcp named a legacy <code>.faf</code> as <code>project.faf</code>, and a
+					number in the six W's like <code>2026.10</code> could come out as <code>2026.1</code>.
 				</p>
 				<p>
 					<strong>Fix.</strong> Both servers now find, read and name the facts file the way faf-cli
@@ -115,15 +115,15 @@ Comments · suggestions welcome.`;
 				</p>
 				<p>
 					<strong>New state.</strong> Ask your editor's AI or Claude to sync, and you get the same
-					files the <code>faf</code> command writes: byte for byte, with CLAUDE.md importing
-					AGENTS.md from the first run.
+					files the <code>faf</code> command writes: byte for byte, apart from CLAUDE.md's sync
+					timestamp, with CLAUDE.md importing AGENTS.md from the first run.
 				</p>
 			</div>
 			<div class="terminal-block">
 				<code>{`# a repo with a legacy .faf, synced from the MCP server`}</code>
 				<code>{`<!-- faf: claim=.faf | family=FAF -->`}</code>
 				<code>{` `}</code>
-				<code>{`# the same repo, called from a folder below the project`}</code>
+				<code>{`# a repo with project.faf, synced from a folder below it`}</code>
 				<code>{`<!-- faf: claim=../project.faf | family=FAF -->`}</code>
 			</div>
 		</section>
@@ -132,9 +132,9 @@ Comments · suggestions welcome.`;
 			<h2>What changed</h2>
 			<ul>
 				<li>
-					<strong>faf-cli 8.13.2 inside.</strong> AGENTS.md, GEMINI.md, .cursorrules, the Copilot
-					instructions and CLAUDE.md go through faf-cli's own writers, as <code>faf export</code>
-					and <code>faf sync</code> do.
+					<strong>faf-cli 8.13.2 inside.</strong> AGENTS.md, GEMINI.md, .cursorrules and CLAUDE.md
+					(and, from claude-faf-mcp, the Copilot instructions) go through faf-cli's own writers, as
+					<code>faf export</code> and <code>faf sync</code> do.
 				</li>
 				<li>
 					<strong>AGENTS.md: Before a release and CI.</strong> What <code>npm publish</code> runs
@@ -146,8 +146,8 @@ Comments · suggestions welcome.`;
 				</li>
 				<li>
 					<strong>The facts file, named as found.</strong> <code>project.faf</code>, a legacy
-					<code>.faf</code>, or <code>../project.faf</code> one folder up, in every file. Numbers
-					render as written.
+					<code>.faf</code>, or <code>../project.faf</code> one folder up, in every file. Numbers in
+					the six W's render as written.
 				</li>
 				<li>
 					<strong>faf-mcp:</strong> <code>faf_auto</code> never rewrites a project.faf one folder up
@@ -202,7 +202,8 @@ Comments · suggestions welcome.`;
 				</table>
 			</div>
 			<p class="muted-note">
-				Same result for both servers. CLAUDE.md imported AGENTS.md in every case.
+				Same result for both servers (claude-faf-mcp's Copilot instructions too), apart from
+				CLAUDE.md's sync timestamp. CLAUDE.md imported AGENTS.md in every case.
 			</p>
 		</section>
 
@@ -227,7 +228,7 @@ Comments · suggestions welcome.`;
 		<section>
 			<h2>Technical details</h2>
 			<ul>
-				<li><strong>Versions:</strong> faf-mcp 4.3.0 · claude-faf-mcp 7.3.1 (December 2–3, 2026)</li>
+				<li><strong>Versions:</strong> faf-mcp 4.3.0 · claude-faf-mcp 7.3.1 (December 2, 2026)</li>
 				<li>
 					<strong>Inside:</strong> faf-cli 8.13.2, the same engine as the <code>faf</code> command
 				</li>
