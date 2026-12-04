@@ -175,7 +175,7 @@ Comments · suggestions welcome.`;
 				stopping.
 			</p>
 			<p class="ship-line">
-				<strong>v3.0.0</strong> — The Standalone Edition — faf-taf-git is now taf-git: the same
+				<strong>v3.0.0</strong> — Standalone Edition — faf-taf-git is now taf-git: the same
 				receipts, under a name of its own.
 			</p>
 			<p class="ship-para">
