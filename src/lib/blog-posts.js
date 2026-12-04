@@ -5,6 +5,17 @@
 
 export const posts = [
 	{
+		slug: 'blog/shipped-this-week-2026-12-04',
+		title: 'Shipped this Week — Dec 4, 2026',
+		version: 'Two weeks: November 21 – December 4, 2026',
+		date: 'December 4, 2026',
+		timestamp: '2026-12-04',
+		excerpt:
+			'17 releases across 7 apps in two weeks. The one that matters most: faf-cli 8.13.0, The Every Repo Edition. Then The Same Bytes Edition: the MCP servers now write what faf-cli writes.',
+		emoji: '☑️',
+		category: 'Release'
+	},
+	{
 		slug: 'blog/mcp-same-bytes',
 		title: 'The Same Bytes Edition — the MCP servers',
 		version: 'faf-mcp v4.3.0 · claude-faf-mcp v7.3.1',
