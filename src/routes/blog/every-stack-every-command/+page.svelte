@@ -166,14 +166,14 @@ Comments · suggestions welcome.`;
 						<tr><th>The repo declares</th><th>faf writes</th></tr>
 					</thead>
 					<tbody>
-						<tr><td>package.json, <code>packageManager: pnpm</code></td><td><code>pnpm run build</code> · <code>pnpm run test</code> · <code>pnpm run lint</code></td></tr>
-						<tr><td>pyproject.toml, uv.lock, Ruff</td><td><code>uv build</code> · <code>uv run pytest</code> · <code>uv run ruff check .</code></td></tr>
-						<tr><td>pom.xml with <code>mvnw</code></td><td><code>./mvnw package</code> · <code>./mvnw test</code></td></tr>
-						<tr><td>Gradle with <code>gradlew</code></td><td><code>./gradlew build</code> · <code>./gradlew test</code></td></tr>
-						<tr><td>a .sln and a test project</td><td><code>dotnet build Acme.sln</code> · <code>dotnet test Acme.sln</code></td></tr>
-						<tr><td>a .gemspec and a Gemfile with rspec and rubocop</td><td><code>gem build</code> · <code>bundle exec rspec</code> · <code>bundle exec rubocop</code></td></tr>
-						<tr><td>Package.swift with a test target</td><td><code>swift build</code> · <code>swift test</code></td></tr>
-						<tr><td>pubspec.yaml, test/, analysis_options.yaml</td><td><code>dart test</code> · <code>dart analyze</code></td></tr>
+						<tr><td>package.json, <code>packageManager: pnpm</code></td><td><code>pnpm run build</code><br /><code>pnpm run test</code><br /><code>pnpm run lint</code></td></tr>
+						<tr><td>pyproject.toml, uv.lock, Ruff</td><td><code>uv build</code><br /><code>uv run pytest</code><br /><code>uv run ruff check .</code></td></tr>
+						<tr><td>pom.xml with <code>mvnw</code></td><td><code>./mvnw package</code><br /><code>./mvnw test</code></td></tr>
+						<tr><td>Gradle with <code>gradlew</code></td><td><code>./gradlew build</code><br /><code>./gradlew test</code></td></tr>
+						<tr><td>a .sln and a test project</td><td><code>dotnet build Acme.sln</code><br /><code>dotnet test Acme.sln</code></td></tr>
+						<tr><td>a .gemspec and a Gemfile with rspec and rubocop</td><td><code>gem build</code><br /><code>bundle exec rspec</code><br /><code>bundle exec rubocop</code></td></tr>
+						<tr><td>Package.swift with a test target</td><td><code>swift build</code><br /><code>swift test</code></td></tr>
+						<tr><td>pubspec.yaml, test/, analysis_options.yaml</td><td><code>dart test</code><br /><code>dart analyze</code></td></tr>
 					</tbody>
 				</table>
 			</div>
@@ -434,8 +434,12 @@ Comments · suggestions welcome.`;
 		padding: 0.6rem 0.75rem;
 		border-bottom: 1px solid var(--faf-border);
 	}
+	.post-content td code {
+		white-space: nowrap;
+	}
 	.post-content td {
 		padding: 0.55rem 0.75rem;
+		line-height: 1.9;
 		border-bottom: 1px solid var(--faf-border);
 		vertical-align: top;
 	}
