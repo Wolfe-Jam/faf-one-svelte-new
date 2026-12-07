@@ -5,6 +5,18 @@
 
 export const posts = [
 	{
+		slug: 'blog/every-stack-every-command',
+		title: 'The Every Stack and Every Command Editions',
+		version: 'faf-cli v8.14.0 · v8.15.0',
+		date: 'December 7, 2026',
+		timestamp: '2026-12-07',
+		excerpt:
+			"Every stack faf-cli reads now takes its name, type and description from its own manifest, and gets its build, test and lint commands from what the repo declares, run with its own tools.",
+		emoji: '🧰',
+		category: 'Release',
+		ticker: 'Every Stack + Every Command — faf-cli reads each stack’s manifest and runs its own tools'
+	},
+	{
 		slug: 'blog/shipped-this-week-2026-12-04',
 		title: 'Shipped this Week — Dec 4, 2026',
 		version: 'Two weeks: November 21 – December 4, 2026',
