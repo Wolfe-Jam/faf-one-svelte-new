@@ -90,9 +90,10 @@ Comments · suggestions welcome.`;
 					src="/blog/two-hundred-fifty-thousand-curve.mp4"
 					poster="/blog/two-hundred-fifty-thousand-curve-poster.png"
 					controls
+					autoplay
+					loop
 					muted
 					playsinline
-					preload="metadata"
 					aria-label="12-second film: the cumulative download curve draws itself from the first package on September 16, 2025 to 250,000 on December 7, 2026, with 100k on June 20, 150k on September 25 and 200k on November 3 marked as it passes them; a plus sign grows after 250,000, and the FAF smiley grows out of the 250k point, moves above the curve and winks"
 				></video>
 			</div>
