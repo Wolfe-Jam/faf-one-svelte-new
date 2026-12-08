@@ -63,6 +63,18 @@
 		return post.category;
 	}
 
+	// Two columns (his call, 12-08): Shipped = what went out; Stories = why it matters.
+	// A category not listed here falls into Shipped.
+	const storyCategories = ['Story', 'Interop', 'Research', 'Foundation', 'WJTTC', 'Engineering'];
+	/** @param {{ category: string }} post */
+	const isStory = (post) => storyCategories.includes(post.category);
+
+	// Phone: one column at a time
+	let mobileCol = $state('shipped');
+
+	// Guest authors for the Write section: posts with an author field (none = James Wolfe)
+	const guests = posts.filter((p) => p.author);
+
 	let sortedPosts = $derived(
 		sortBy === 'oldest'
 			? [...posts].reverse()
@@ -70,6 +82,10 @@
 				? [...posts].sort((a, b) => categoryOrder.indexOf(a.category) - categoryOrder.indexOf(b.category))
 				: posts
 	);
+	let columns = $derived([
+		{ key: 'shipped', name: 'Shipped', posts: sortedPosts.filter((p) => !isStory(p)) },
+		{ key: 'stories', name: 'Stories', posts: sortedPosts.filter(isStory) }
+	]);
 </script>
 
 <svelte:head>
@@ -81,6 +97,7 @@
 	<div class="container">
 		<h1><span class="blog-text">Blog</span> <span class="ampersand">&</span> <span class="press-text">Press</span></h1>
 		<div class="subtitle">Stories, press releases, and updates from the FAF team</div>
+		<p class="read-write"><strong>READ</strong> the posts below <span aria-hidden="true">→</span> <a href="#write"><strong>WRITE</strong> for faf.one</a>: guest posts welcome.</p>
 
 		<!-- Hero subscribe: long page — footer strip is wrong place for /blog index -->
 		<div class="blog-hero-sub">
@@ -120,45 +137,86 @@
 			<span class="post-count">{posts.length} posts</span>
 		</div>
 
-		{#if view === 'cards'}
-		<div class="posts-grid">
-			{#each sortedPosts as post}
-				<a href="/{post.slug}" class="post-card" class:academic-card={post.theme === 'academic'} data-category={post.category}>
-					<div class="post-emoji">
-						{#if post.icon}
-							<img src={post.icon} alt="" class="post-emoji-icon" width="28" height="28" />
-						{:else}
-							{post.emoji}
-						{/if}
-					</div>
-					<div class="post-category" style={categoryStyle(post)}>{categoryText(post)}</div>
-					<h2>{post.title}</h2>
-					{#if post.version}<div class="post-version">{post.version}</div>{/if}
-					<p class="post-excerpt">{post.excerpt}</p>
-					<div class="post-date">{post.date}</div>
-				</a>
+		<div class="col-tabs" role="tablist" aria-label="Blog columns">
+			{#each columns as col}
+				<button role="tab" class="toggle-btn" class:active={mobileCol === col.key} aria-selected={mobileCol === col.key} onclick={() => mobileCol = col.key}>{col.name} · {col.posts.length}</button>
 			{/each}
 		</div>
-		{:else}
-		<div class="posts-list">
-			{#each sortedPosts as post}
-				<a href="/{post.slug}" class="list-row" data-category={post.category}>
-					<span class="list-dot"></span>
-					<span class="list-date">{post.timestamp}</span>
-					<span class="list-emoji">
-						{#if post.icon}
-							<img src={post.icon} alt="" class="list-emoji-icon" width="20" height="20" />
-						{:else}
-							{post.emoji}
-						{/if}
-					</span>
-					<span class="list-title">{post.title}</span>
-					{#if post.version}<span class="list-version">{post.version}</span>{/if}
-					<span class="list-category" style={categoryStyle(post)}>{categoryText(post)}</span>
-				</a>
+
+		<div class="columns">
+			{#each columns as col}
+			<div class="column" class:mobile-hidden={mobileCol !== col.key} role="region" aria-labelledby="col-{col.key}">
+				<h2 class="column-head" id="col-{col.key}">{col.name} <span class="column-count">{col.posts.length}</span></h2>
+				{#if view === 'cards'}
+				<div class="posts-grid">
+					{#each col.posts as post}
+						<a href="/{post.slug}" class="post-card" class:academic-card={post.theme === 'academic'} data-category={post.category}>
+							<div class="post-emoji">
+								{#if post.icon}
+									<img src={post.icon} alt="" class="post-emoji-icon" width="28" height="28" />
+								{:else}
+									{post.emoji}
+								{/if}
+							</div>
+							<div class="post-category" style={categoryStyle(post)}>{categoryText(post)}</div>
+							<h2>{post.title}</h2>
+							{#if post.version}<div class="post-version">{post.version}</div>{/if}
+							<p class="post-excerpt">{post.excerpt}</p>
+							<div class="post-date">{post.date}</div>
+						</a>
+					{/each}
+				</div>
+				{:else}
+				<div class="posts-list">
+					{#each col.posts as post}
+						<a href="/{post.slug}" class="list-row" data-category={post.category}>
+							<span class="list-dot"></span>
+							<span class="list-date">{post.timestamp}</span>
+							<span class="list-emoji">
+								{#if post.icon}
+									<img src={post.icon} alt="" class="list-emoji-icon" width="20" height="20" />
+								{:else}
+									{post.emoji}
+								{/if}
+							</span>
+							<span class="list-title">{post.title}</span>
+							{#if post.version}<span class="list-version">{post.version}</span>{/if}
+							<span class="list-category" style={categoryStyle(post)}>{categoryText(post)}</span>
+						</a>
+					{/each}
+				</div>
+				{/if}
+			</div>
 			{/each}
 		</div>
-		{/if}
+
+		<section class="write" id="write">
+			<h2>Write</h2>
+			<p class="write-lead">Read something here and have your own to tell? faf.one publishes guest posts.</p>
+
+			<h3>Authors</h3>
+			<ul class="authors">
+				<li><strong>James Wolfe</strong>, founder of FAF: releases, milestones and most of the stories.</li>
+				{#each guests as g}
+					<li><strong>{g.author}</strong>{#if g.authorBio}, {g.authorBio}{/if}: <a href="/{g.slug}">{g.title}</a> (guest post)</li>
+				{/each}
+			</ul>
+
+			<h3>Submit for review</h3>
+			<p>Email <a href="mailto:team@faf.one">team@faf.one</a> with:</p>
+			<ul>
+				<li>the idea in a few lines, or the draft itself</li>
+				<li>who you are and what you build</li>
+				<li>links to what the post relies on: repos, data, earlier posts</li>
+			</ul>
+
+			<h3>How review works</h3>
+			<ul>
+				<li>James reads every submission and replies.</li>
+				<li>If it fits, we work on the draft with you: facts checked, links tested.</li>
+				<li>Published posts carry your name, a short bio and a link to your work.</li>
+			</ul>
+		</section>
 	</div>
 </article>
 
@@ -403,6 +461,94 @@
 		font-style: italic;
 	}
 
+	.read-write {
+		margin: -1rem 0 1.25rem;
+		font-size: 0.95rem;
+		color: #1a1a1a; /* literal-ok: blog index is light-locked (top note) */
+	}
+	.read-write a {
+		color: #006e6e; /* literal-ok: blog index is light-locked (see top note); = --faf-cyan-text light */
+		text-decoration: underline;
+	}
+
+	/* Two columns: Shipped | Stories */
+	.columns {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 2rem;
+		align-items: start;
+		margin-bottom: 3rem;
+	}
+	.column {
+		min-width: 0;
+	}
+	.column-head {
+		font-size: 1.35rem;
+		font-weight: 900;
+		color: #1a1a1a; /* literal-ok: blog index is light-locked (top note) */
+		margin: 0 0 0.75rem;
+	}
+	.column-count {
+		font-size: 0.85rem;
+		font-weight: 600;
+		color: #1a1a1a; /* literal-ok: blog index is light-locked (top note) */
+		margin-left: 0.35rem;
+	}
+	.columns .posts-list,
+	.columns .posts-grid {
+		margin-bottom: 0;
+	}
+	.columns .posts-grid {
+		grid-template-columns: 1fr;
+	}
+	/* Narrow columns: no date column or version pill in a row; the title gets the room */
+	.columns .list-row {
+		gap: 0.6rem;
+		padding: 0.65rem 0.5rem;
+	}
+	.columns .list-date,
+	.columns .list-version {
+		display: none;
+	}
+	.col-tabs {
+		display: none;
+		gap: 0.25rem;
+		margin-bottom: 1rem;
+	}
+
+	/* Write section, under the posts */
+	.write {
+		border-top: 2px solid #e5e5e5; /* literal-ok: blog index is light-locked (top note) */
+		padding: 2rem 0 1rem;
+		max-width: 680px;
+		color: #1a1a1a; /* literal-ok: blog index is light-locked (top note) */
+	}
+	.write h2 {
+		font-size: 1.75rem;
+		font-weight: 900;
+		margin: 0 0 0.5rem;
+		color: #1a1a1a; /* literal-ok: blog index is light-locked (top note) */
+	}
+	.write h3 {
+		font-size: 1.05rem;
+		font-weight: 700;
+		margin: 1.5rem 0 0.4rem;
+		color: #1a1a1a; /* literal-ok: blog index is light-locked (top note) */
+	}
+	.write p,
+	.write li {
+		font-size: 0.95rem;
+		line-height: 1.6;
+		color: #1a1a1a; /* literal-ok: blog index is light-locked (top note) */
+	}
+	.write ul {
+		margin: 0;
+		padding-left: 1.25rem;
+	}
+	.write a {
+		color: #006e6e; /* literal-ok: blog index is light-locked; = --faf-cyan-text light */
+	}
+
 	/* Toolbar */
 	.toolbar {
 		display: flex;
@@ -552,6 +698,22 @@
 	}
 
 	@media (max-width: 768px) {
+		.toolbar {
+			flex-wrap: wrap;
+		}
+		.columns {
+			grid-template-columns: 1fr;
+		}
+		.col-tabs {
+			display: flex;
+		}
+		.column.mobile-hidden {
+			display: none;
+		}
+		.column-head {
+			display: none;
+		}
+
 		h1 {
 			font-size: 2rem;
 		}

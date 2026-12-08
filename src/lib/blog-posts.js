@@ -439,7 +439,10 @@ export const posts = [
 		excerpt:
 			'Guest post by Arthur Teboul (DokuTrak). An agent asked a person before emailing a client. What should it keep from that yes? Facts it can prove, decisions only a person can make, and a yes tied to one exact action.',
 		emoji: '✉️',
-		category: 'Story'
+		category: 'Story',
+		// Guest posts carry author (+ authorBio); no author = James Wolfe. Read by the blog's Write section.
+		author: 'Arthur Teboul',
+		authorBio: 'founder of DokuTrak'
 	},
 	{
 		slug: 'blog/agent-discovery-check',
