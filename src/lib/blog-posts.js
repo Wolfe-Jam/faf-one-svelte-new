@@ -5,6 +5,17 @@
 
 export const posts = [
 	{
+		slug: 'blog/two-hundred-fifty-thousand',
+		title: '250,000 Downloads',
+		date: 'December 8, 2026',
+		timestamp: '2026-12-08',
+		excerpt:
+			'250,319 downloads across 36 packages on npm, PyPI and crates.io, crossed on December 7. The last 50,000 took 34 days, the fastest 50,000 yet. Counted straight.',
+		emoji: '🏆',
+		// Milestone: nothing shipped, so no version clue.
+		category: 'Milestone'
+	},
+	{
 		slug: 'blog/every-stack-every-command',
 		title: 'The Every Stack and Every Command Editions',
 		version: 'faf-cli v8.14.0 · v8.15.0',
