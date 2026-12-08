@@ -137,9 +137,9 @@
 			<span class="post-count">{posts.length} posts</span>
 		</div>
 
-		<div class="col-tabs" role="tablist" aria-label="Blog columns">
+		<div class="col-tabs" aria-label="Blog columns">
 			{#each columns as col}
-				<button role="tab" class="toggle-btn" class:active={mobileCol === col.key} aria-selected={mobileCol === col.key} onclick={() => mobileCol = col.key}>{col.name} · {col.posts.length}</button>
+				<button class="toggle-btn" class:active={mobileCol === col.key} aria-pressed={mobileCol === col.key} onclick={() => mobileCol = col.key}>{col.name} · {col.posts.length}</button>
 			{/each}
 		</div>
 
@@ -159,7 +159,7 @@
 								{/if}
 							</div>
 							<div class="post-category" style={categoryStyle(post)}>{categoryText(post)}</div>
-							<h2>{post.title}</h2>
+							<h3>{post.title}</h3>
 							{#if post.version}<div class="post-version">{post.version}</div>{/if}
 							<p class="post-excerpt">{post.excerpt}</p>
 							<div class="post-date">{post.date}</div>
@@ -171,7 +171,6 @@
 					{#each col.posts as post}
 						<a href="/{post.slug}" class="list-row" data-category={post.category}>
 							<span class="list-dot"></span>
-							<span class="list-date">{post.timestamp}</span>
 							<span class="list-emoji">
 								{#if post.icon}
 									<img src={post.icon} alt="" class="list-emoji-icon" width="20" height="20" />
@@ -179,8 +178,10 @@
 									{post.emoji}
 								{/if}
 							</span>
-							<span class="list-title">{post.title}</span>
-							{#if post.version}<span class="list-version">{post.version}</span>{/if}
+							<span class="list-main">
+								<span class="list-title">{post.title}</span>
+								<span class="list-meta"><span class="list-date">{post.timestamp}</span>{#if post.version} · <span class="list-version">{post.version}</span>{/if}</span>
+							</span>
 							<span class="list-category" style={categoryStyle(post)}>{categoryText(post)}</span>
 						</a>
 					{/each}
@@ -196,7 +197,7 @@
 
 			<h3>Authors</h3>
 			<ul class="authors">
-				<li><strong>James Wolfe</strong>, founder of FAF: releases, milestones and most of the stories.</li>
+				<li><strong>James Wolfe</strong>: releases, milestones and most of the stories.</li>
 				{#each guests as g}
 					<li><strong>{g.author}</strong>{#if g.authorBio}, {g.authorBio}{/if}: <a href="/{g.slug}">{g.title}</a> (guest post)</li>
 				{/each}
@@ -212,8 +213,8 @@
 
 			<h3>How review works</h3>
 			<ul>
-				<li>James reads every submission and replies.</li>
-				<li>If it fits, we work on the draft with you: facts checked, links tested.</li>
+				<li>Every submission is read by James.</li>
+				<li>If it fits, we work on the draft with you.</li>
 				<li>Published posts carry your name, a short bio and a link to your work.</li>
 			</ul>
 		</section>
@@ -441,7 +442,7 @@
 		color: #fff;
 	}
 
-	.post-card h2 {
+	.post-card h3 {
 		font-size: 1.25rem;
 		margin: 0 0 0.5rem;
 		color: #1a1a1a;
@@ -506,9 +507,26 @@
 		gap: 0.6rem;
 		padding: 0.65rem 0.5rem;
 	}
-	.columns .list-date,
-	.columns .list-version {
-		display: none;
+	/* Date and version sit on a small line under the title */
+	.list-main {
+		flex: 1;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+	}
+	.list-meta {
+		font-family: 'SF Mono', 'Fira Code', Consolas, monospace;
+		font-size: 0.72rem;
+		color: #1a1a1a; /* literal-ok: blog index is light-locked (top note) */
+		margin-top: 0.1rem;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.list-meta .list-date,
+	.list-meta .list-version {
+		font-size: inherit;
+		width: auto;
 	}
 	.col-tabs {
 		display: none;
@@ -697,10 +715,8 @@
 		border-color: #00aa55;
 	}
 
-	@media (max-width: 768px) {
-		.toolbar {
-			flex-wrap: wrap;
-		}
+	/* Below 900px two columns squeeze titles: one column, with Shipped / Stories toggles */
+	@media (max-width: 900px) {
 		.columns {
 			grid-template-columns: 1fr;
 		}
@@ -713,6 +729,12 @@
 		.column-head {
 			display: none;
 		}
+	}
+
+	@media (max-width: 768px) {
+		.toolbar {
+			flex-wrap: wrap;
+		}
 
 		h1 {
 			font-size: 2rem;
@@ -722,7 +744,7 @@
 			padding: 1.5rem;
 		}
 
-		.post-card h2 {
+		.post-card h3 {
 			font-size: 1.5rem;
 		}
 
@@ -738,15 +760,5 @@
 			white-space: normal;
 		}
 
-		.list-date {
-			width: 5.5rem;
-			font-size: 0.75rem;
-		}
-
-		.list-version {
-			flex-shrink: 1;
-			min-width: 0;
-			overflow-wrap: anywhere;
-		}
 	}
 </style>
