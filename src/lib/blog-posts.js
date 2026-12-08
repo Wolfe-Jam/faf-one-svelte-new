@@ -10,7 +10,7 @@ export const posts = [
 		date: 'December 8, 2026',
 		timestamp: '2026-12-08',
 		excerpt:
-			'250,319 downloads across 36 packages on npm, PyPI and crates.io, crossed on December 7. Each 50,000 faster: 97 days, then 39, then 34. Counted straight.',
+			'250,319 downloads across 36 packages on npm, PyPI and crates.io, crossed on December 7. The last 50,000 took 34 days, the fastest 50,000 yet. Counted straight.',
 		emoji: '🏆',
 		// Milestone: nothing shipped, so no version clue.
 		category: 'Milestone'

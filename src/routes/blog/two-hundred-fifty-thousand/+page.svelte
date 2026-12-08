@@ -6,7 +6,8 @@
 	 *   36 packages, faf.one daily refresh 48279f3, 2026-12-07 (Dec 6 read 249,127).
 	 * Milestone days are the meter's: 100k Jun 20 (100,041) · 150k Sep 25 (150,149) ·
 	 *   200k Nov 3 (200,070) · 250k Dec 7 (250,319). First package Sep 16 2025.
-	 * The film's curve: the 10k/20k posts, then one meter reading a day from Feb 27 (packages.ts in git).
+	 * The film's curve: the 10k/20k posts, then the meter (packages.ts in git): readings from Feb 27, daily from May 19.
+ * 50k gaps: 197 · 80 · 97 · 39 · 34 days. The last is the fastest, and the only one with no step in it.
 	 * The tiles are FED from #lib/data/packages.js (daily auto-refresh).
 	 */
 	import {
@@ -23,7 +24,7 @@
 
 	const shareText = `FAF crossed 250,000 downloads on 7 December.
 
-Each 50,000 is coming faster: 97 days, then 39, then 34.
+The last 50,000 took 34 days, the fastest 50,000 yet.
 
 36 packages across npm, PyPI and crates.io, counted straight: PyPI without mirrors, every step labelled.
 
@@ -39,12 +40,12 @@ Comments · suggestions welcome.`;
 	<title>250,000 Downloads | FAF</title>
 	<meta
 		name="description"
-		content="FAF crossed 250,000 downloads on December 7, 2026: 250,319 across 36 packages on npm, PyPI and crates.io. The last 50,000 took 34 days."
+		content="FAF crossed 250,000 downloads on December 7, 2026: 250,319 across 36 packages on npm, PyPI and crates.io. The last 50,000 took 34 days, the fastest yet."
 	/>
 	<meta property="og:title" content="250,000 Downloads | FAF" />
 	<meta
 		property="og:description"
-		content="250,319 across 36 packages on npm, PyPI and crates.io. Each 50,000 faster: 97 days, 39, 34. Counted straight."
+		content="250,319 across 36 packages on npm, PyPI and crates.io. The fastest 50,000 yet: 34 days. Counted straight."
 	/>
 	<meta property="og:type" content="article" />
 	<meta name="twitter:card" content="summary_large_image" />
@@ -58,7 +59,7 @@ Comments · suggestions welcome.`;
 			<a href="/">Home</a> / <a href="/blog">Blog</a> / 250,000 Downloads
 		</div>
 		<h1>250,000 Downloads</h1>
-		<p class="subtitle">Each 50,000 faster. Counted straight.</p>
+		<p class="subtitle">The fastest 50,000 yet. Counted straight.</p>
 		<div class="meta">
 			<time datetime="2026-12-08">December 8, 2026</time>
 			<span class="separator">&bull;</span>
@@ -71,7 +72,7 @@ Comments · suggestions welcome.`;
 			<p class="lead">
 				<strong>TL;DR:</strong> On December 7 the FAF packages crossed 250,000 downloads:
 				<strong>250,319</strong> across 36 packages on npm, PyPI and crates.io. The last 50,000
-				took 34 days. Thank you to everyone installing FAF, filing issues and building with it.
+				took 34 days, the fastest 50,000 yet. Thank you to everyone installing FAF, filing issues and building with it.
 			</p>
 		</section>
 
@@ -92,31 +93,34 @@ Comments · suggestions welcome.`;
 					muted
 					playsinline
 					preload="metadata"
-					aria-label="12-second film: the cumulative download curve draws itself from the first package on September 16, 2025 to 250,000 on December 7, 2026, with 100k on June 20, 150k on September 25 and 200k on November 3 marked as it passes them; a plus sign grows after 250,000 and the FAF smiley appears and winks"
+					aria-label="12-second film: the cumulative download curve draws itself from the first package on September 16, 2025 to 250,000 on December 7, 2026, with 100k on June 20, 150k on September 25 and 200k on November 3 marked as it passes them; a plus sign grows after 250,000, and the FAF smiley grows out of the 250k point, moves above the curve and winks"
 				></video>
 			</div>
 			<p class="caption">
-				Every point is measured: the site's download meter, one reading a day since February 27,
-				and the 10,000 and 20,000 posts before that. The notch on August 1 is PyPI mirror
-				traffic taken out of the count. The step on October 4 is nine shipping packages added to
-				it.
+				Every point is a published count: the 10,000 and 20,000 posts, then the site's download
+				meter, with readings from February 27 and one a day since May 19. The notch on August 1
+				is PyPI mirror traffic taken out of the count. The step on October 4 is nine shipping
+				packages added to it.
 			</p>
 		</section>
 
 		<section>
-			<h2>Each 50,000, faster</h2>
+			<h2>The fastest 50,000 yet</h2>
 			<pre class="heartbeat"><code
-					>{`0    → 100k   Sep 16, 2025 → Jun 20   277 days
-100k → 150k   Jun 20 → Sep 25          97 days
-150k → 200k   Sep 25 → Nov 3           39 days
-200k → 250k   Nov 3 → Dec 7            34 days   1,478/day`}</code
+					>{`0    → 50k    Sep 16, 2025 → Apr 1   197 days
+50k  → 100k   Apr 1 → Jun 20          80 days
+100k → 150k   Jun 20 → Sep 25         97 days   Aug 1: −21,981
+150k → 200k   Sep 25 → Nov 3          39 days   Oct 4: +9,319
+200k → 250k   Nov 3 → Dec 7           34 days   1,478/day`}</code
 				></pre>
 			<p>
 				The last line is like for like: the same 36 packages were counted from November 3 to
-				December 7, for +50,249. The line above it includes the October 4 step (the nine
-				packages' 9,319 downloads to that date); take it out and that stretch ran at 1,041 a day,
-				as the <a href="/blog/two-hundred-thousand">200k post</a> said. The first 100,000 also
-				came from fewer packages, as each one shipped.
+				December 7, for +50,249. Two lines carry a step. On August 1 we took PyPI mirror
+				traffic out of the count, 21,981 downloads, which is why 100k to 150k took longer than
+				the stretch before it. On October 4 we added nine packages that were already shipping,
+				9,319 downloads to that date; take that out and 150k to 200k ran at 1,041 a day, as the
+				<a href="/blog/two-hundred-thousand">200k post</a> said. The early stretches also came
+				from fewer packages, as each one shipped.
 			</p>
 		</section>
 
@@ -262,16 +266,6 @@ npm i -g faf-cli          install it`}</code
 		color: #000; /* literal-ok: Milestone pill text, paired with its gold bg */
 	}
 
-	.hero-image {
-		margin: -1rem -1rem 2rem -1rem;
-		border-radius: 12px;
-		overflow: hidden;
-	}
-	.hero-image img {
-		width: 100%;
-		height: auto;
-		display: block;
-	}
 
 	/* The site-wide section rule adds 96px top and bottom; posts need none. */
 	.post-content section {
