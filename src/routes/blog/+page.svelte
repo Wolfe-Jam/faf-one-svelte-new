@@ -89,9 +89,9 @@
 		{ key: 'stories', name: 'Stories', posts: stories }
 	]);
 	// Newspaper flow (his call, 12-10): Shipped runs on under Stories so the two columns end level.
-	// +1 counts the "Shipped (cont'd)" heading as a row. On phones each toggle shows its full list.
+	// +2: the double rule and "Shipped (cont'd)" heading take about two rows. On phones each toggle shows its full list.
 	let split = $derived(
-		stories.length >= shipped.length ? shipped.length : Math.ceil((shipped.length + stories.length + 1) / 2)
+		stories.length >= shipped.length ? shipped.length : Math.ceil((shipped.length + stories.length + 2) / 2)
 	);
 	let shippedHead = $derived(shipped.slice(0, split));
 	let shippedTail = $derived(shipped.slice(split));
@@ -203,12 +203,14 @@
 					<div class="phone-only">{@render postsBlock(shippedTail)}</div>
 				{/if}
 			</div>
-			<div class="column" class:mobile-hidden={mobileCol !== 'stories'} role="region" aria-labelledby="col-stories">
-				<h2 class="column-head" id="col-stories">Stories <span class="column-count">{stories.length}</span></h2>
-				{@render postsBlock(stories)}
+			<div class="column" class:mobile-hidden={mobileCol !== 'stories'}>
+				<div role="region" aria-labelledby="col-stories">
+					<h2 class="column-head" id="col-stories">Stories <span class="column-count">{stories.length}</span></h2>
+					{@render postsBlock(stories)}
+				</div>
 				{#if shippedTail.length}
-					<div class="desktop-only continued">
-						<h2 class="column-head continued-head">Shipped <span class="column-count">(cont'd)</span></h2>
+					<div class="desktop-only continued" role="region" aria-labelledby="col-shipped-cont">
+						<h2 class="column-head" id="col-shipped-cont">Shipped <span class="column-count">(cont'd)</span></h2>
 						{@render postsBlock(shippedTail)}
 					</div>
 				{/if}
@@ -560,6 +562,13 @@
 	}
 	.phone-only {
 		display: none;
+	}
+	/* On phones the two Shipped pieces read as one list: no second top rule, card gap kept */
+	.phone-only .list-row:first-child {
+		border-top: none;
+	}
+	.phone-only .posts-grid {
+		margin-top: 1rem; /* = .posts-grid gap */
 	}
 	.col-tabs {
 		display: none;
