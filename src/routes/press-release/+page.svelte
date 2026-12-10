@@ -83,7 +83,7 @@ human_context:
 		</div>
 
 		<div class="testimonial">
-			<blockquote>"README evolution for AI era"</blockquote>
+			<blockquote>"README for the AI era"</blockquote>
 			<p><strong>— Google Gemini (9.5/10 Rating)</strong></p>
 		</div>
 

@@ -216,7 +216,7 @@ Context: FAF-Voice browser-to-xAI integration"`}</pre>
 					</div>
 				</div>
 				<div class="quote-card gemini">
-					<p class="quote-text">"README evolution for AI era"</p>
+					<p class="quote-text">"README for the AI era"</p>
 					<div class="quote-source">
 						<span class="source-name">Google Gemini CLI</span>
 						<span class="source-rating">9.5/10</span>

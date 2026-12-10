@@ -154,7 +154,7 @@
 			<div class="quote-card">
 				<h3>The Evolution</h3>
 				<blockquote>
-					"README evolution for AI era"
+					"README for the AI era"
 				</blockquote>
 				<cite>— Google Gemini CLI</cite>
 			</div>

@@ -61,7 +61,7 @@ From desktop frustration to Anthropic approval. Persistent project context is re
 			</blockquote>
 
 			<blockquote class="creator-quote">
-				"README evolution for AI era"
+				"README for the AI era"
 				<footer>— Google Gemini CLI</footer>
 			</blockquote>
 		</section>
