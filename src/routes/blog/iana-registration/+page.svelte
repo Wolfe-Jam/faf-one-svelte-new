@@ -186,7 +186,7 @@ From grassroots format to official Internet standard — the same status as PDF,
 			</p>
 
 			<blockquote class="gemini-quote">
-				"README evolution for AI era"
+				"README for the AI era"
 				<footer>— Google Gemini CLI (9.5/10 Rating)</footer>
 			</blockquote>
 
