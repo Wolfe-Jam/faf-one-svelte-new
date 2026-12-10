@@ -82,10 +82,19 @@
 				? [...posts].sort((a, b) => categoryOrder.indexOf(a.category) - categoryOrder.indexOf(b.category))
 				: posts
 	);
+	let shipped = $derived(sortedPosts.filter((p) => !isStory(p)));
+	let stories = $derived(sortedPosts.filter(isStory));
 	let columns = $derived([
-		{ key: 'shipped', name: 'Shipped', posts: sortedPosts.filter((p) => !isStory(p)) },
-		{ key: 'stories', name: 'Stories', posts: sortedPosts.filter(isStory) }
+		{ key: 'shipped', name: 'Shipped', posts: shipped },
+		{ key: 'stories', name: 'Stories', posts: stories }
 	]);
+	// Newspaper flow (his call, 12-10): Shipped runs on under Stories so the two columns end level.
+	// +2: the double rule and "Shipped (cont'd)" heading take about two rows. On phones each toggle shows its full list.
+	let split = $derived(
+		stories.length >= shipped.length ? shipped.length : Math.ceil((shipped.length + stories.length + 2) / 2)
+	);
+	let shippedHead = $derived(shipped.slice(0, split));
+	let shippedTail = $derived(shipped.slice(split));
 </script>
 
 <svelte:head>
@@ -143,52 +152,69 @@
 			{/each}
 		</div>
 
+		{#snippet postsBlock(list)}
+		{#if view === 'cards'}
+		<div class="posts-grid">
+			{#each list as post}
+				<a href="/{post.slug}" class="post-card" class:academic-card={post.theme === 'academic'} data-category={post.category}>
+					<div class="post-emoji">
+						{#if post.icon}
+							<img src={post.icon} alt="" class="post-emoji-icon" width="28" height="28" />
+						{:else}
+							{post.emoji}
+						{/if}
+					</div>
+					<div class="post-category" style={categoryStyle(post)}>{categoryText(post)}</div>
+					<h3>{post.title}</h3>
+					{#if post.version}<div class="post-version">{post.version}</div>{/if}
+					<p class="post-excerpt">{post.excerpt}</p>
+					<div class="post-date">{post.date}</div>
+				</a>
+			{/each}
+		</div>
+		{:else}
+		<div class="posts-list">
+			{#each list as post}
+				<a href="/{post.slug}" class="list-row" data-category={post.category}>
+					<span class="list-dot"></span>
+					<span class="list-emoji">
+						{#if post.icon}
+							<img src={post.icon} alt="" class="list-emoji-icon" width="20" height="20" />
+						{:else}
+							{post.emoji}
+						{/if}
+					</span>
+					<span class="list-main">
+						<span class="list-title">{post.title}</span>
+						<span class="list-meta"><span class="list-date">{post.timestamp}</span>{#if post.version} · <span class="list-version">{post.version}</span>{/if}</span>
+					</span>
+					<span class="list-category" style={categoryStyle(post)}>{categoryText(post)}</span>
+				</a>
+			{/each}
+		</div>
+		{/if}
+		{/snippet}
+
 		<div class="columns">
-			{#each columns as col}
-			<div class="column" class:mobile-hidden={mobileCol !== col.key} role="region" aria-labelledby="col-{col.key}">
-				<h2 class="column-head" id="col-{col.key}">{col.name} <span class="column-count">{col.posts.length}</span></h2>
-				{#if view === 'cards'}
-				<div class="posts-grid">
-					{#each col.posts as post}
-						<a href="/{post.slug}" class="post-card" class:academic-card={post.theme === 'academic'} data-category={post.category}>
-							<div class="post-emoji">
-								{#if post.icon}
-									<img src={post.icon} alt="" class="post-emoji-icon" width="28" height="28" />
-								{:else}
-									{post.emoji}
-								{/if}
-							</div>
-							<div class="post-category" style={categoryStyle(post)}>{categoryText(post)}</div>
-							<h3>{post.title}</h3>
-							{#if post.version}<div class="post-version">{post.version}</div>{/if}
-							<p class="post-excerpt">{post.excerpt}</p>
-							<div class="post-date">{post.date}</div>
-						</a>
-					{/each}
-				</div>
-				{:else}
-				<div class="posts-list">
-					{#each col.posts as post}
-						<a href="/{post.slug}" class="list-row" data-category={post.category}>
-							<span class="list-dot"></span>
-							<span class="list-emoji">
-								{#if post.icon}
-									<img src={post.icon} alt="" class="list-emoji-icon" width="20" height="20" />
-								{:else}
-									{post.emoji}
-								{/if}
-							</span>
-							<span class="list-main">
-								<span class="list-title">{post.title}</span>
-								<span class="list-meta"><span class="list-date">{post.timestamp}</span>{#if post.version} · <span class="list-version">{post.version}</span>{/if}</span>
-							</span>
-							<span class="list-category" style={categoryStyle(post)}>{categoryText(post)}</span>
-						</a>
-					{/each}
-				</div>
+			<div class="column" class:mobile-hidden={mobileCol !== 'shipped'} role="region" aria-labelledby="col-shipped">
+				<h2 class="column-head" id="col-shipped">Shipped <span class="column-count">{shipped.length}</span></h2>
+				{@render postsBlock(shippedHead)}
+				{#if shippedTail.length}
+					<div class="phone-only">{@render postsBlock(shippedTail)}</div>
 				{/if}
 			</div>
-			{/each}
+			<div class="column" class:mobile-hidden={mobileCol !== 'stories'}>
+				<div role="region" aria-labelledby="col-stories">
+					<h2 class="column-head" id="col-stories">Stories <span class="column-count">{stories.length}</span></h2>
+					{@render postsBlock(stories)}
+				</div>
+				{#if shippedTail.length}
+					<div class="desktop-only continued" role="region" aria-labelledby="col-shipped-cont">
+						<h2 class="column-head" id="col-shipped-cont">Shipped <span class="column-count">(cont'd)</span></h2>
+						{@render postsBlock(shippedTail)}
+					</div>
+				{/if}
+			</div>
 		</div>
 
 		<section class="write" id="write">
@@ -528,6 +554,22 @@
 		font-size: inherit;
 		width: auto;
 	}
+	/* Shipped runs on under Stories: a double rule marks where Stories ends */
+	.continued {
+		margin-top: 1.75rem;
+		padding-top: 1.25rem;
+		border-top: 4px double #1a1a1a; /* literal-ok: blog index is light-locked (top note) */
+	}
+	.phone-only {
+		display: none;
+	}
+	/* On phones the two Shipped pieces read as one list: no second top rule, card gap kept */
+	.phone-only .list-row:first-child {
+		border-top: none;
+	}
+	.phone-only .posts-grid {
+		margin-top: 1rem; /* = .posts-grid gap */
+	}
 	.col-tabs {
 		display: none;
 		gap: 0.25rem;
@@ -724,6 +766,12 @@
 			display: flex;
 		}
 		.column.mobile-hidden {
+			display: none;
+		}
+		.phone-only {
+			display: block;
+		}
+		.desktop-only {
 			display: none;
 		}
 		.column-head {
