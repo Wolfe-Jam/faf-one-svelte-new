@@ -476,7 +476,7 @@
 	.columns {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
-		gap: 2rem;
+		gap: 3.5rem;
 		align-items: start;
 		margin-bottom: 3rem;
 	}
