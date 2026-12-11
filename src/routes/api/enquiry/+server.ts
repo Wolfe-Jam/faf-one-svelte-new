@@ -38,21 +38,29 @@ export const POST: RequestHandler = async ({ request }) => {
 	const origin = request.headers.get('origin');
 	if (!origin || !ALLOWED.has(origin)) return reply(403, { error: 'Not allowed' }, origin);
 
-	const body = await request.json().catch(() => ({}));
-	const str = (k: string, max: number) => (typeof body[k] === 'string' ? body[k].trim().slice(0, max) : '');
-	const name = str('name', 120);
+	const raw = await request.json().catch(() => null);
+	const body: Record<string, unknown> = raw && typeof raw === 'object' ? raw : {};
+	const str = (k: string, max: number) => {
+		const v = body[k];
+		return typeof v === 'string' ? v.trim().slice(0, max) : '';
+	};
+	// One line only (no CR/LF or other control characters) for anything that reaches the subject.
+	const line = (v: string) => v.replace(/[\u0000-\u001f\u007f]+/g, ' ').trim();
+	const name = line(str('name', 120));
 	const email = str('email', 200);
 	const message = str('message', 5000);
-	const offer = str('offer', 80);
+	const offer = line(str('offer', 80));
 
 	// Honeypot: a hidden field people never fill. Bots get a quiet success.
-	if (str('website', 200)) return reply(200, { sent: true }, origin);
+	if (str('zz_hp', 200)) return reply(200, { sent: true }, origin);
 	if (!name || !message || !EMAIL_RE.test(email)) return reply(400, { error: 'Name, email and message are needed' }, origin);
 
 	const c = client();
 	if (!c) return reply(503, { error: 'Mail is not configured' }, origin);
 
-	const { error } = await c.emails.send({
+	let error: { message: string } | null = null;
+	try {
+		({ error } = await c.emails.send({
 		from: 'wolfejam.dev <team@faf.one>',
 		to: TO,
 		bcc: BCC,
@@ -68,7 +76,10 @@ export const POST: RequestHandler = async ({ request }) => {
 			'',
 			`Sent ${new Date().toISOString()}. Reply goes to the visitor.`
 		].join('\n')
-	});
+		}));
+	} catch (e) {
+		error = { message: e instanceof Error ? e.message : String(e) };
+	}
 	if (error) {
 		console.error('enquiry send failed:', error.message);
 		return reply(502, { error: 'Could not send' }, origin);
