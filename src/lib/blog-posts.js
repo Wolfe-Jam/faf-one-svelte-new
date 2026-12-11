@@ -5,6 +5,17 @@
 
 export const posts = [
 	{
+		slug: 'blog/aaif-principal-ambassador',
+		title: 'Principal Ambassador',
+		date: 'December 10, 2026',
+		timestamp: '2026-12-10',
+		excerpt:
+			"Named a Principal Ambassador (Level 7) by the Agentic AI Foundation, the top level of its Ambassador program. Didn't see this one coming. Honored, and grateful.",
+		emoji: '🏛️',
+		ticker: 'Principal Ambassador: Level 7 at the Agentic AI Foundation',
+		category: 'Foundation'
+	},
+	{
 		slug: 'blog/two-hundred-fifty-thousand',
 		title: '250,000 Downloads',
 		date: 'December 8, 2026',
