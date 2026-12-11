@@ -5,6 +5,18 @@
 
 export const posts = [
 	{
+		slug: 'blog/root-edition',
+		title: 'The Root Edition',
+		version: 'faf-cli v8.16.0',
+		date: 'December 11, 2026',
+		timestamp: '2026-12-11',
+		excerpt:
+			"project.faf is created only in the repo's root folder, and its language and type come from the code itself.",
+		emoji: '🌱',
+		category: 'Release',
+		ticker: 'The Root Edition — project.faf only in the repo’s root folder; language and type from the code'
+	},
+	{
 		slug: 'blog/aaif-principal-ambassador',
 		title: 'Principal Ambassador',
 		date: 'December 10, 2026',
