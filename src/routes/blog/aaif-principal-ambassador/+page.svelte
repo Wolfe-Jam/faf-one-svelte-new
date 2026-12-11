@@ -47,7 +47,7 @@ Plenty more to learn, and plenty to put back into the foundation.`;
 	<article class="post-content">
 		<section class="intro">
 			<p class="lead">
-				<strong>TL;DR:</strong> The Agentic AI Foundation has named me a <strong>Principal Ambassador (Level 7)</strong>, the top level of its Ambassador program, issued by The Linux Foundation. I'm honored, and grateful.
+				<strong>TL;DR:</strong> The Agentic AI Foundation has named me a <strong>Principal Ambassador (Level 7)</strong>, the top level of its Ambassador program. The badge is issued by The Linux Foundation. I'm honored, and grateful.
 			</p>
 		</section>
 
@@ -55,9 +55,9 @@ Plenty more to learn, and plenty to put back into the foundation.`;
 			<h2>What the two badges mean</h2>
 			<ul>
 				<li><strong>Ambassador 2026:</strong> selected as an Agentic AI Foundation Ambassador, in June. <a href="/blog/aaif-ambassador">The first post</a> is where it started.</li>
-				<li><strong>Principal Ambassador (Level 7):</strong> the top level. It takes 1,100 points of contributions, in at least two formats (code, tutorials, writing) and across at least two AAIF projects.</li>
+				<li><strong>Principal Ambassador (Level 7):</strong> the top level. It takes at least 1,100 points of contributions, in at least two formats and across at least two AAIF projects.</li>
 			</ul>
-			<p>Both badges, with Credly's criteria: <a href={badge} target="_blank" rel="noopener">the Level 7 badge</a> · <a href={profile} target="_blank" rel="noopener">all badges</a>.</p>
+			<p><strong>On Credly:</strong> <a href={badge} target="_blank" rel="noopener">the Level 7 badge</a> · <a href={profile} target="_blank" rel="noopener">all badges</a>.</p>
 		</section>
 
 		<section>
@@ -185,19 +185,9 @@ Plenty more to learn, and plenty to put back into the foundation.`;
 		padding: 1.25rem 1.5rem;
 		border-radius: 0 8px 8px 0;
 	}
-	.intro .lead + .lead {
-		margin-top: 1rem;
-	}
 	.post-content ul {
 		line-height: 1.9;
 		padding-left: 1.25rem;
-	}
-
-	.post-content code {
-		padding: 0.12rem 0.4rem;
-		border-radius: 4px;
-		font-family: 'SF Mono', 'Fira Code', Menlo, monospace;
-		font-size: 0.9em;
 	}
 
 	.share-section {
