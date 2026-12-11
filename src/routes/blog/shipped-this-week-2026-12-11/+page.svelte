@@ -20,9 +20,9 @@ Comments · suggestions welcome.`;
 
 <svelte:head>
 	<title>Shipped this Week — Dec 11, 2026 | FAF</title>
-	<meta name="description" content="Three faf-cli releases, December 5 – 11. The headline: v8.16.0, The Root Edition: project.faf is created only in the repo's root folder." />
+	<meta name="description" content="Three faf-cli releases, December 5 – 11. The headline is v8.16.0, The Root Edition: project.faf is created only in the repo's root folder." />
 	<meta property="og:title" content="Shipped this Week — Dec 11, 2026" />
-	<meta property="og:description" content="Three faf-cli releases, December 5 – 11. The headline: v8.16.0, The Root Edition: project.faf is created only in the repo's root folder." />
+	<meta property="og:description" content="Three faf-cli releases, December 5 – 11. The headline is v8.16.0, The Root Edition: project.faf is created only in the repo's root folder." />
 	<meta property="og:type" content="article" />
 	<meta property="og:url" content="https://faf.one/blog/shipped-this-week-2026-12-11" />
 	<meta property="og:site_name" content=".faf Format Authority" />
@@ -36,7 +36,7 @@ Comments · suggestions welcome.`;
 	<meta name="twitter:site" content="@fafformat" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="Shipped this Week — Dec 11, 2026" />
-	<meta name="twitter:description" content="Three faf-cli releases, December 5 – 11. The headline: v8.16.0, The Root Edition: project.faf is created only in the repo's root folder." />
+	<meta name="twitter:description" content="Three faf-cli releases, December 5 – 11. The headline is v8.16.0, The Root Edition: project.faf is created only in the repo's root folder." />
 	<meta name="twitter:image" content="https://faf.one/blog/shipped-this-week-2026-12-11-hero.png" />
 	<meta name="twitter:image:alt" content="Shipped this Week, December 11, 2026: three faf-cli releases" />
 </svelte:head>
@@ -77,8 +77,8 @@ Comments · suggestions welcome.`;
 		<section>
 			<h2>Every stack, every command, one root</h2>
 			<p>
-				v8.14.0 taught faf-cli to read every stack's own manifest for its name, type and description,
-				the way it always read package.json. v8.15.0 took the build, test and lint commands from what
+				v8.14.0 taught faf-cli to read every stack's own manifest for its name and description, and
+				Python's for its type too, the way it always read package.json. v8.15.0 took the build, test and lint commands from what
 				the repo declares, run with its own tools. v8.16.0 then put project.faf in one place, the
 				repo's root folder beside the README, and reads the language and type from the code.
 			</p>
@@ -221,8 +221,7 @@ Comments · suggestions welcome.`;
 		border-radius: 12px;
 		overflow: hidden;
 	}
-	.hero-image img,
-	.hero-image video {
+	.hero-image img {
 		width: 100%;
 		height: auto;
 		display: block;
@@ -290,18 +289,6 @@ Comments · suggestions welcome.`;
 	}
 	.ship-notes {
 		margin-top: 0.4rem;
-	}
-	.ship-para {
-		margin: 0.25rem 0 0.6rem;
-	}
-	.rule-list,
-	.patch-list {
-		margin: 0 0 1rem;
-		padding-left: 1.4rem;
-		line-height: 1.75;
-	}
-	.patch-list li {
-		margin-bottom: 0.35rem;
 	}
 	/* section-qualified: the post-wide `.post-content section { padding: 0 }` would win otherwise. */
 	.post-content section.feedback-invite {
