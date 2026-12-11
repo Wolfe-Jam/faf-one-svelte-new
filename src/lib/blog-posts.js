@@ -5,6 +5,17 @@
 
 export const posts = [
 	{
+		slug: 'blog/shipped-this-week-2026-12-11',
+		title: 'Shipped this Week — Dec 11, 2026',
+		version: 'December 5 – 11, 2026',
+		date: 'December 11, 2026',
+		timestamp: '2026-12-11',
+		excerpt:
+			"Three faf-cli releases this week. The headline is v8.16.0, The Root Edition: project.faf is created only in the repo's root folder.",
+		emoji: '☑️',
+		category: 'Release'
+	},
+	{
 		slug: 'blog/root-edition',
 		title: 'The Root Edition',
 		version: 'faf-cli v8.16.0',
