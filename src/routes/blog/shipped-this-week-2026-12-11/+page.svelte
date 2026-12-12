@@ -8,7 +8,7 @@
 v8.16.0 (The Root Edition): project.faf is created only in the repo's root folder, and its language and type come from the code itself.
 
 v8.15.0 (Every Command): build, test and lint commands from what the repo declares.
-v8.14.0 (Every Stack): name, type and description from each stack's own manifest.
+v8.14.0 (Every Stack): name and description from each stack's own manifest (and type, for Python).
 
 Plus 250,000 downloads.
 
