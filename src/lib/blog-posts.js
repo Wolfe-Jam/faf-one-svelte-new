@@ -5,6 +5,18 @@
 
 export const posts = [
 	{
+		slug: 'blog/mcp-variant-edition',
+		title: 'The MCP Variant Edition',
+		version: 'faf-cli v8.17.0',
+		date: 'December 13, 2026',
+		timestamp: '2026-12-13',
+		excerpt:
+			"mcp narrows to mcp-stateless or mcp-database from the repo's facts, and for every type the app type owns the slots: faf score says when 100% is out of reach.",
+		emoji: '🔀',
+		category: 'Release',
+		ticker: 'The MCP Variant Edition — mcp-stateless or mcp-database, read from the facts'
+	},
+	{
 		slug: 'blog/shipped-this-week-2026-12-11',
 		title: 'Shipped this Week — Dec 11, 2026',
 		version: 'December 5 – 11, 2026',
