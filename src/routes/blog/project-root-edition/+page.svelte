@@ -4,12 +4,12 @@
 
 	const shareText = `🏁 Just shipped: claude-faf-mcp v7.4.0 · faf-mcp v4.4.0 · grok-faf-mcp v2.3.0 — The Project Root Edition
 
-An AI can no longer drop project.faf into a subfolder of your repo.
+An AI can no longer drop project.faf into a random subfolder of your repo.
 
 Ask for one in docs/: refused, nothing changed.
 Ask in the root: written, with suggestions you confirm.
 
-Three MCPs · one rule · faf-cli 8.17.0 inside
+Three MCPs · one rule · on faf-cli
 
 bunx grok-faf-mcp@2.3.0
 
@@ -54,7 +54,7 @@ Comments · suggestions welcome.`;
 		<h1>The Project Root Edition</h1>
 		<p class="version-tag">claude-faf-mcp v7.4.0 · faf-mcp v4.4.0 · grok-faf-mcp v2.3.0</p>
 		<p class="subtitle">
-			The three FAF MCP servers now follow faf-cli's root rule. Ask any of them for a new project.faf
+			claude-faf-mcp, faf-mcp and grok-faf-mcp now follow faf-cli's root rule. Ask any of them for a new project.faf
 			and it goes in one place: the project's root folder, beside README.md.
 		</p>
 		<div class="meta">
@@ -100,13 +100,13 @@ Comments · suggestions welcome.`;
 				</p>
 				<p>
 					<strong>New state.</strong> In a subfolder, the tool names the root and changes nothing. In
-					the root, it writes project.faf and lists what it found for the goal and six W's, for you to
-					confirm.
+					the root, it writes project.faf. Suggestions for the goal and six W's are offered for you to
+					confirm; grok-faf-mcp's reply now lists each one with its source.
 				</p>
 			</div>
 			<p>
-				A made-up repo, <code>shop-api</code>, on the published faf-mcp 4.4.0 and grok-faf-mcp 2.3.0
-				(folder paths shortened):
+				A made-up repo, <code>shop-api</code>. The refusal is the same on the published faf-mcp 4.4.0
+				and grok-faf-mcp 2.3.0; the root write below is grok-faf-mcp's (folder paths shortened):
 			</p>
 			<div class="terminal-block">
 				<code>{`faf_init  shop-api/docs`}</code>
@@ -117,6 +117,7 @@ Comments · suggestions welcome.`;
 				<code>{`faf_init  shop-api`}</code>
 				<code>{`✅ Created project.faf in …/shop-api (type: backend)`}</code>
 				<code>{`Score: 24% (always-33)`}</code>
+				<code>{`💡 faf_score shows every slot; fill the empty ones to reach ✪ 100%.`}</code>
 				<code>{`1 suggestion for the goal and the six W's (README.md):`}</code>
 				<code>{`  • project.goal: "Order API for a made-up shop." (from README.md § first paragraph)`}</code>
 				<code>{`Not written: ask the user to confirm each one.`}</code>
@@ -155,10 +156,12 @@ Comments · suggestions welcome.`;
 			</p>
 			<ul>
 				<li>
-					<strong>Every writer of a new project.faf follows the root rule</strong>
-					(<a href="https://github.com/Wolfe-Jam/faf-mcp/issues/137" target="_blank" rel="noopener">#137</a>):
-					<code>faf_init</code>, <code>faf_quick</code>, <code>faf_git</code> with a path, and
-					<code>faf_write</code>.
+					<strong>Every writer of a new project.faf follows the root rule:</strong>
+					<code>faf_init</code>
+					(<a href="https://github.com/Wolfe-Jam/faf-mcp/issues/137" target="_blank" rel="noopener">#137</a>),
+					and <code>faf_auto</code>, <code>faf_quick</code>, <code>faf_git</code> with a path and
+					<code>faf_write</code>
+					(<a href="https://github.com/Wolfe-Jam/faf-mcp/pull/140" target="_blank" rel="noopener">#140</a>).
 				</li>
 				<li>
 					<strong><code>faf_init</code> with no path writes in the current folder</strong>, as its
@@ -216,10 +219,13 @@ Comments · suggestions welcome.`;
 			<h2>Technical details</h2>
 			<ul>
 				<li>
-					<strong>Versions:</strong> claude-faf-mcp 7.4.0 (December 15) · faf-mcp 4.4.0 and
+					<strong>Versions:</strong> claude-faf-mcp 7.4.0 and faf-mcp 4.4.0 (December 15) ·
 					grok-faf-mcp 2.3.0 (December 16)
 				</li>
-				<li><strong>Engine:</strong> faf-cli 8.17.0 (<code>projectRootProblem</code>)</li>
+				<li>
+					<strong>Engine:</strong> faf-cli 8.17.0 inside; the root rule
+					(<code>projectRootProblem</code>) since 8.16.0
+				</li>
 				<li>
 					<strong>Notes:</strong>
 					<a href="https://github.com/Wolfe-Jam/claude-faf-mcp/releases/tag/v7.4.0" target="_blank" rel="noopener">claude-faf-mcp v7.4.0</a>

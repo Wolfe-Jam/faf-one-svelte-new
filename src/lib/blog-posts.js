@@ -7,11 +7,11 @@ export const posts = [
 	{
 		slug: 'blog/project-root-edition',
 		title: 'The Project Root Edition',
-		version: 'claude-faf-mcp v7.4.0',
+		version: 'claude-faf-mcp v7.4.0 · faf-mcp v4.4.0 · grok-faf-mcp v2.3.0',
 		date: 'December 16, 2026',
 		timestamp: '2026-12-16',
 		excerpt:
-			"claude-faf-mcp 7.4.0, faf-mcp 4.4.0 and grok-faf-mcp 2.3.0 write a new project.faf only in a project's root folder, with suggestions you confirm.",
+			"claude-faf-mcp 7.4.0, faf-mcp 4.4.0 and grok-faf-mcp 2.3.0 write a new project.faf only in a project's root folder.",
 		emoji: '🌱',
 		category: 'Release',
 		ticker: 'The Project Root Edition — three FAF MCPs write project.faf only in the project root'
