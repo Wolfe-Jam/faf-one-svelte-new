@@ -81,7 +81,7 @@
 		</section>
 
 		<div class="legal-footer">
-			<p>© {new Date().getFullYear()} FAF. The JPEG for AI.</p>
+			<p>© {new Date().getFullYear()} Faf One, Inc. The JPEG for AI.</p>
 			<p>Built with 🧡 and NO BS in Atlanta, GA</p>
 		</div>
 	</div>

@@ -49,8 +49,12 @@
 				<p>Faf One, Inc. (Delaware)</p>
 			</div>
 			<div class="fact-card">
+				<h3>Founder</h3>
+				<p>James Wolfe</p>
+			</div>
+			<div class="fact-card">
 				<h3>Stage</h3>
-				<p>Early stage · raising pre-seed</p>
+				<p>Early stage · pre-seed</p>
 			</div>
 			<div class="fact-card">
 				<h3>Location</h3>
@@ -246,6 +250,14 @@
 				<div class="timeline-event">
 					<h4>First releases</h4>
 					<p>claude-faf-mcp and faf-cli publish to npm.</p>
+				</div>
+			</div>
+			
+			<div class="timeline-entry">
+				<div class="timeline-date">Sep 2025</div>
+				<div class="timeline-event">
+					<h4>faf.one goes live</h4>
+					<p>The FAF website launches at faf.one.</p>
 				</div>
 			</div>
 			
