@@ -264,8 +264,8 @@
 			<div class="timeline-entry">
 				<div class="timeline-date">Oct 2025</div>
 				<div class="timeline-event">
-					<h4>MCP servers listing</h4>
-					<p><a href="https://github.com/modelcontextprotocol/servers/pull/2759" target="_blank" rel="noopener">PR #2759</a> adds claude-faf-mcp to the MCP servers registry.</p>
+					<h4>Anthropic merge</h4>
+					<p>Anthropic merges claude-faf-mcp into its curated MCP servers list (<a href="https://github.com/modelcontextprotocol/servers/pull/2759" target="_blank" rel="noopener">#2759</a>).</p>
 				</div>
 			</div>
 			
