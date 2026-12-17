@@ -34,7 +34,7 @@
 		<p class="meta">IANA-registered · application/vnd.faf+yaml · Atlanta</p>
 
 		<p class="copy">
-			© {currentYear} FAF ·
+			© {currentYear} Faf One, Inc. ·
 			<a href="https://orcid.org/0009-0007-0801-3841" target="_blank" rel="noopener noreferrer">
 				James Wolfe (ORCID)
 			</a>
