@@ -76,9 +76,9 @@
 				<h3>Install</h3>
 				<p>npm · brew · crates · PyPI</p>
 			</div>
-			<div class="fact-card">
+			<div class="fact-card fact-card-wide">
 				<h3>Listed in</h3>
-				<p>Awesome Claude Code (60K GitHub stars) · awesome-ai-devtools</p>
+				<p>GitHub MCP Registry · Awesome Claude Code (60K GitHub stars) · awesome-ai-devtools</p>
 			</div>
 		</div>
 	</div>
@@ -426,7 +426,7 @@
 	
 	.press-facts {
 		padding: 4rem 0;
-		background: #f8f8f8;
+		background: var(--faf-section-alt);
 	}
 	
 	.press-facts h2 {
@@ -448,6 +448,10 @@
 		border-radius: 8px;
 		text-align: center;
 		border: 2px solid #e0e0e0;
+	}
+	
+	.fact-card-wide {
+		grid-column: 1 / -1;
 	}
 	
 	.fact-card h3 {
@@ -487,7 +491,7 @@
 		gap: 1.5rem;
 		margin-bottom: 2rem;
 		padding: 1.5rem;
-		background: #f8f8f8;
+		background: var(--faf-section-alt);
 		border-radius: 8px;
 	}
 	
@@ -653,7 +657,7 @@
 	
 	.press-timeline {
 		padding: 4rem 0;
-		background: #f8f8f8;
+		background: var(--faf-section-alt);
 	}
 	
 	.press-timeline h2 {
