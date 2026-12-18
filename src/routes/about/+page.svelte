@@ -33,7 +33,7 @@
 			<li><strong>Zenodo/CERN</strong> — <a href="https://zenodo.org/records/18251362" target="_blank" rel="noopener">academic publication</a></li>
 			<li><strong>Awesome Claude Code</strong> — <a href="https://github.com/hesreallyhim/awesome-claude-code" target="_blank" rel="noopener">listed</a> (60K GitHub stars)</li>
 			<li><strong>awesome-ai-devtools</strong> — <a href="https://github.com/jamesmurdza/awesome-ai-devtools" target="_blank" rel="noopener">listed</a></li>
-			<li><strong>GitHub MCP Registry</strong> — Claude FAF and .FAF Context <a href="https://github.com/mcp" target="_blank" rel="noopener">listed</a>; the <a href="https://github.com/github/github-mcp-server/discussions/1257" target="_blank" rel="noopener">discussion</a> opened to get them there became where developers ask for a listing (1,200+ comments)</li>
+			<li><strong>GitHub MCP Registry</strong> — <a href="https://github.com/mcp/one.faf/claude-faf-mcp" target="_blank" rel="noopener">Claude FAF</a> and <a href="https://github.com/mcp/one.faf/faf-mcp" target="_blank" rel="noopener">.FAF Context</a> listed; the <a href="https://github.com/github/github-mcp-server/discussions/1257" target="_blank" rel="noopener">discussion</a> opened to get Claude FAF listed became where developers ask for a listing (1,200+ comments)</li>
 		</ul>
 	</section>
 
@@ -82,7 +82,7 @@
 	<section class="content">
 		<h2>Founder</h2>
 		<p><strong>James Wolfe</strong>, Founder. Creator of the <code>.faf</code> format (IANA-registered) and faf-cli. AAIF Ambassador, <a href="https://www.credly.com/badges/703c3143-f11b-46fc-a1d3-c27771f0aca2" target="_blank" rel="noopener">level 7</a> (the highest).</p>
-		<p>Also builds open tools for the wider agent ecosystem: <a href="https://chromewebstore.google.com/detail/lnecebepmpjpilldfmndnaofbfjkjlkm" target="_blank" rel="noopener">Agent Discovery Check</a>, a Chrome extension that checks whether a site or repo is ready for AI agents (first approved for the Chrome Web Store in September 2025); Cargo (crates.io) support in the official MCP Registry (<a href="https://github.com/modelcontextprotocol/registry/pull/1207" target="_blank" rel="noopener">#1207</a>, merged June 2026); and the <a href="https://github.com/Wolfe-Jam/rust-mcp-census" target="_blank" rel="noopener">Rust MCP Census</a>, which counts every Rust MCP server in the registry each week.</p>
+		<p>Also builds open tools for the wider agent ecosystem: <a href="https://chromewebstore.google.com/detail/lnecebepmpjpilldfmndnaofbfjkjlkm" target="_blank" rel="noopener">Agent Discovery Check</a>, a Chrome extension that checks whether a site or repo is ready for AI agents (its Chrome Web Store listing was first approved in September 2025); Cargo (crates.io) support in the official MCP Registry (<a href="https://github.com/modelcontextprotocol/registry/pull/1207" target="_blank" rel="noopener">#1207</a>, merged June 2026); and the <a href="https://github.com/Wolfe-Jam/rust-mcp-census" target="_blank" rel="noopener">Rust MCP Census</a>, which counts every Rust MCP server in the registry each week.</p>
 		<p><a href="https://wolfejam.dev" target="_blank" rel="noopener">wolfejam.dev</a> · <a href="https://x.com/wolfe_jam" target="_blank" rel="noopener">X</a></p>
 	</section>
 

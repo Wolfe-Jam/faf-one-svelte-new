@@ -128,13 +128,6 @@
 				</div>
 			</div>
 			
-			<div class="achievement">
-				<div class="achievement-icon">☑️</div>
-				<div class="achievement-content">
-					<h3>Chrome Extension</h3>
-					<p>Chrome Web Store — extract context from pages into .faf</p>
-				</div>
-			</div>
 			
 			<div class="achievement">
 				<div class="achievement-icon">🏁</div>
@@ -421,7 +414,7 @@
 	.intro-box p {
 		font-size: 1.125rem;
 		line-height: 1.6;
-		color: #666;
+		color: var(--faf-gray);
 	}
 	
 	.press-facts {
@@ -458,7 +451,7 @@
 		font-size: 0.875rem;
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
-		color: #666;
+		color: var(--faf-gray);
 		margin-bottom: 0.5rem;
 	}
 	
@@ -508,7 +501,7 @@
 	
 	.achievement-content p {
 		margin: 0;
-		color: #666;
+		color: var(--faf-gray);
 	}
 	
 	.press-quotes {
@@ -635,7 +628,7 @@
 	
 	.asset-card p {
 		margin: 0 0 1rem 0;
-		color: #666;
+		color: var(--faf-gray);
 		font-size: 0.875rem;
 	}
 	
@@ -714,7 +707,7 @@
 	
 	.timeline-event p {
 		margin: 0;
-		color: #666;
+		color: var(--faf-gray);
 		font-size: 0.925rem;
 	}
 	
@@ -783,7 +776,7 @@
 	
 	.contact-note {
 		font-size: 0.875rem;
-		color: #666;
+		color: var(--faf-gray);
 		font-style: italic;
 		margin-top: 2rem;
 	}
