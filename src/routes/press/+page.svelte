@@ -41,8 +41,20 @@
 		<h2>Key Facts</h2>
 		<div class="facts-grid">
 			<div class="fact-card">
-				<h3>Founded</h3>
-				<p>2024</p>
+				<h3>Launched</h3>
+				<p>August 2025</p>
+			</div>
+			<div class="fact-card">
+				<h3>Company</h3>
+				<p>Faf One, Inc. (Delaware)</p>
+			</div>
+			<div class="fact-card">
+				<h3>Founder</h3>
+				<p>James Wolfe</p>
+			</div>
+			<div class="fact-card">
+				<h3>Stage</h3>
+				<p>Early stage · pre-seed</p>
 			</div>
 			<div class="fact-card">
 				<h3>Location</h3>
@@ -63,6 +75,10 @@
 			<div class="fact-card">
 				<h3>Install</h3>
 				<p>npm · brew · crates · PyPI</p>
+			</div>
+			<div class="fact-card">
+				<h3>Listed in</h3>
+				<p>Awesome Claude Code (60K GitHub stars) · awesome-ai-devtools</p>
 			</div>
 		</div>
 	</div>
@@ -214,42 +230,82 @@
 		<h2>Company Timeline</h2>
 		<div class="timeline-container">
 			<div class="timeline-entry">
-				<div class="timeline-date">Q1 2024</div>
+				<div class="timeline-date">2024</div>
 				<div class="timeline-event">
-					<h4>.faf Format Conceived</h4>
-					<p>Initial development begins after identifying the AI context problem</p>
+					<h4>AI context research</h4>
+					<p>Research into persistent AI context begins: every AI session starts from zero.</p>
 				</div>
 			</div>
 			
 			<div class="timeline-entry">
-				<div class="timeline-date">Q2 2024</div>
+				<div class="timeline-date">Aug 2025</div>
 				<div class="timeline-event">
-					<h4>First 1,000 Projects</h4>
-					<p>Validation across multiple frameworks and languages</p>
+					<h4>FAF launches</h4>
+					<p>The <code>.faf</code> format and faf-cli go public on GitHub.</p>
 				</div>
 			</div>
 			
 			<div class="timeline-entry">
-				<div class="timeline-date">Q3 2024</div>
+				<div class="timeline-date">Sep 2025</div>
 				<div class="timeline-event">
-					<h4>MCP Server Launch</h4>
-					<p>Released MCP server for Claude Desktop - 3000+ total downloads (PR #2759 merged)</p>
+					<h4>First releases</h4>
+					<p>claude-faf-mcp and faf-cli publish to npm.</p>
 				</div>
 			</div>
 			
 			<div class="timeline-entry">
-				<div class="timeline-date">Q4 2024</div>
+				<div class="timeline-date">Sep 2025</div>
 				<div class="timeline-event">
-					<h4>Chrome Extension Launch</h4>
-					<p>Google approves and lists extension in Chrome Web Store</p>
+					<h4>faf.one goes live</h4>
+					<p>The FAF website launches at faf.one.</p>
 				</div>
 			</div>
 			
 			<div class="timeline-entry">
-				<div class="timeline-date">2025</div>
+				<div class="timeline-date">Oct 2025</div>
 				<div class="timeline-event">
-					<h4>Public Launch</h4>
-					<p>Founders Circle opens, 10,000+ projects validated</p>
+					<h4>Anthropic merge</h4>
+					<p>Anthropic merges claude-faf-mcp into its curated MCP servers list (<a href="https://github.com/modelcontextprotocol/servers/pull/2759" target="_blank" rel="noopener">#2759</a>).</p>
+				</div>
+			</div>
+			
+			<div class="timeline-entry">
+				<div class="timeline-date">Oct 2025</div>
+				<div class="timeline-event">
+					<h4>IANA registration</h4>
+					<p><code>application/vnd.faf+yaml</code> is registered.</p>
+				</div>
+			</div>
+			
+			<div class="timeline-entry">
+				<div class="timeline-date">May 2026</div>
+				<div class="timeline-event">
+					<h4>IANA: memory format</h4>
+					<p><code>application/vnd.fafm+yaml</code> is registered.</p>
+				</div>
+			</div>
+			
+			<div class="timeline-entry">
+				<div class="timeline-date">Jun 2026</div>
+				<div class="timeline-event">
+					<h4>IANA: agent card format</h4>
+					<p><code>application/vnd.fafa+yaml</code> is registered.</p>
+				</div>
+			</div>
+			
+			<div class="timeline-entry">
+				<div class="timeline-date">Sep 2026</div>
+				<div class="timeline-event">
+					<h4>Awesome Claude Code</h4>
+					<p>faf-cli is <a href="https://github.com/hesreallyhim/awesome-claude-code/pull/2703" target="_blank" rel="noopener">listed</a> (#2703).</p>
+				</div>
+			</div>
+			
+			<div class="timeline-entry">
+				<div class="timeline-date">Dec 2026</div>
+				<div class="timeline-event">
+					<h4>Faf One, Inc.</h4>
+					<p>Incorporated in Delaware.</p>
 				</div>
 			</div>
 		</div>

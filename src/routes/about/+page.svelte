@@ -31,6 +31,8 @@
 			<li><strong>5 MCP servers</strong> — Claude, Grok, Gemini, Cursor, Rust</li>
 			<li><strong>IETF standardization</strong> — in progress</li>
 			<li><strong>Zenodo/CERN</strong> — <a href="https://zenodo.org/records/18251362" target="_blank" rel="noopener">academic publication</a></li>
+			<li><strong>Awesome Claude Code</strong> — <a href="https://github.com/hesreallyhim/awesome-claude-code" target="_blank" rel="noopener">listed</a> (60K GitHub stars)</li>
+			<li><strong>awesome-ai-devtools</strong> — <a href="https://github.com/jamesmurdza/awesome-ai-devtools" target="_blank" rel="noopener">listed</a></li>
 		</ul>
 	</section>
 
@@ -72,8 +74,20 @@
 
 	<section class="content">
 		<h2>Origin</h2>
-		<p>Created by <a href="https://wolfejam.dev" target="_blank" rel="noopener">Wolfe James</a>. AI context R&D since 2024. FAF launched 2025 — now IANA-registered and shipping across 3 registries.</p>
+		<p>Created by <a href="https://wolfejam.dev" target="_blank" rel="noopener">James Wolfe</a>. AI context R&D since 2024. FAF launched August 2025 — now IANA-registered and shipping across 3 registries.</p>
 		<p>Contact: <a href="mailto:team@faf.one">team@faf.one</a></p>
+	</section>
+
+	<section class="content">
+		<h2>Founder</h2>
+		<p><strong>James Wolfe</strong>, Founder. Creator of the <code>.faf</code> format (IANA-registered) and faf-cli. AAIF Ambassador.</p>
+		<p><a href="https://wolfejam.dev" target="_blank" rel="noopener">wolfejam.dev</a> · <a href="https://x.com/wolfe_jam" target="_blank" rel="noopener">X</a></p>
+	</section>
+
+	<section class="content">
+		<h2>Company</h2>
+		<p>FAF is built by Faf One, Inc., a Delaware corporation.</p>
+		<p>Stage: early stage, pre-seed. FAF launched August 2025.</p>
 	</section>
 
 	<section class="content footer-section">
