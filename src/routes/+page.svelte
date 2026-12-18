@@ -82,7 +82,7 @@
 		<span class="dot">·</span>
 		<span>{data.downloadCount} Downloads</span>
 		<span class="dot">·</span>
-		<span>5 MCP Servers</span>
+		<span>6 MCP Servers</span>
 	</section>
 
 	<!-- Section 3: What It Does -->
