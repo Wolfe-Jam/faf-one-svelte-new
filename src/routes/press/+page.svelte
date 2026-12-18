@@ -76,9 +76,9 @@
 				<h3>Install</h3>
 				<p>npm · brew · crates · PyPI</p>
 			</div>
-			<div class="fact-card">
+			<div class="fact-card fact-card-wide">
 				<h3>Listed in</h3>
-				<p>Awesome Claude Code (60K GitHub stars) · awesome-ai-devtools</p>
+				<p>GitHub MCP Registry · Awesome Claude Code (60K GitHub stars) · awesome-ai-devtools</p>
 			</div>
 		</div>
 	</div>
@@ -128,13 +128,6 @@
 				</div>
 			</div>
 			
-			<div class="achievement">
-				<div class="achievement-icon">☑️</div>
-				<div class="achievement-content">
-					<h3>Chrome Extension</h3>
-					<p>Chrome Web Store — extract context from pages into .faf</p>
-				</div>
-			</div>
 			
 			<div class="achievement">
 				<div class="achievement-icon">🏁</div>
@@ -421,12 +414,12 @@
 	.intro-box p {
 		font-size: 1.125rem;
 		line-height: 1.6;
-		color: #666;
+		color: var(--faf-gray);
 	}
 	
 	.press-facts {
 		padding: 4rem 0;
-		background: #f8f8f8;
+		background: var(--faf-section-alt);
 	}
 	
 	.press-facts h2 {
@@ -450,11 +443,15 @@
 		border: 2px solid #e0e0e0;
 	}
 	
+	.fact-card-wide {
+		grid-column: 1 / -1;
+	}
+	
 	.fact-card h3 {
 		font-size: 0.875rem;
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
-		color: #666;
+		color: var(--faf-gray);
 		margin-bottom: 0.5rem;
 	}
 	
@@ -487,7 +484,7 @@
 		gap: 1.5rem;
 		margin-bottom: 2rem;
 		padding: 1.5rem;
-		background: #f8f8f8;
+		background: var(--faf-section-alt);
 		border-radius: 8px;
 	}
 	
@@ -504,7 +501,7 @@
 	
 	.achievement-content p {
 		margin: 0;
-		color: #666;
+		color: var(--faf-gray);
 	}
 	
 	.press-quotes {
@@ -631,7 +628,7 @@
 	
 	.asset-card p {
 		margin: 0 0 1rem 0;
-		color: #666;
+		color: var(--faf-gray);
 		font-size: 0.875rem;
 	}
 	
@@ -653,7 +650,7 @@
 	
 	.press-timeline {
 		padding: 4rem 0;
-		background: #f8f8f8;
+		background: var(--faf-section-alt);
 	}
 	
 	.press-timeline h2 {
@@ -710,7 +707,7 @@
 	
 	.timeline-event p {
 		margin: 0;
-		color: #666;
+		color: var(--faf-gray);
 		font-size: 0.925rem;
 	}
 	
@@ -779,7 +776,7 @@
 	
 	.contact-note {
 		font-size: 0.875rem;
-		color: #666;
+		color: var(--faf-gray);
 		font-style: italic;
 		margin-top: 2rem;
 	}
