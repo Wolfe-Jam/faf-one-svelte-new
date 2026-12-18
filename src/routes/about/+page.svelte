@@ -33,6 +33,7 @@
 			<li><strong>Anthropic MCP #2759</strong> — <a href="https://github.com/modelcontextprotocol/servers/pull/2759" target="_blank" rel="noopener">merged into official registry</a></li>
 			<li><strong>{data.downloadCount} downloads</strong> — npm, PyPI, crates.io (live count, refreshed daily)</li>
 			<li><strong>6 MCP servers</strong> — Claude, Grok, Gemini, IDEs (Cursor, VS Code), Rust and WJTTC testing, all in the official MCP Registry</li>
+			<li><strong>A2A Partner</strong> — <a href="https://a2a-protocol.org/latest/partners/" target="_blank" rel="noopener">listed</a> on the A2A protocol's partners page</li>
 			<li><strong>IETF standardization</strong> — in progress</li>
 			<li><strong>Zenodo/CERN</strong> — <a href="https://zenodo.org/records/18251362" target="_blank" rel="noopener">academic publication</a></li>
 			<li><strong>Awesome Claude Code</strong> — <a href="https://github.com/hesreallyhim/awesome-claude-code" target="_blank" rel="noopener">listed</a> (60K GitHub stars)</li>
