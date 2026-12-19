@@ -3,6 +3,7 @@
 
 	const links = [
 		{ label: 'GitHub', href: 'https://github.com/Wolfe-Jam/faf-cli', external: true },
+		{ label: 'LinkedIn', href: 'https://www.linkedin.com/company/faf-one-inc', external: true },
 		{ label: 'Docs', href: 'https://docs.faf.one', external: true },
 		{ label: 'Links', href: '/links' },
 		{ label: 'Blog', href: '/blog' },
