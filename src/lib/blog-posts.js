@@ -5,6 +5,17 @@
 
 export const posts = [
 	{
+		slug: 'blog/shipped-this-week-2026-12-18',
+		title: 'Shipped this Week — Dec 18, 2026',
+		version: 'December 12 – 18, 2026',
+		date: 'December 18, 2026',
+		timestamp: '2026-12-18',
+		excerpt:
+			"Seven releases this week. The headline is faf-cli v8.18.0, The Jira Edition: a Jira project gets its own app type, and the app-type table is public.",
+		emoji: '☑️',
+		category: 'Release'
+	},
+	{
 		slug: 'blog/project-root-edition',
 		title: 'The Project Root Edition',
 		version: 'claude-faf-mcp v7.4.0 · faf-mcp v4.4.0 · grok-faf-mcp v2.3.0',
