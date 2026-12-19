@@ -96,6 +96,7 @@
 		<h2>Company</h2>
 		<p>FAF is built by Faf One, Inc., a Delaware corporation.</p>
 		<p>Stage: early stage, pre-seed. FAF launched August 2025.</p>
+		<p><a href="https://www.linkedin.com/company/faf-one-inc" target="_blank" rel="noopener">Faf One, Inc. on LinkedIn</a></p>
 	</section>
 
 	<section class="content footer-section">
