@@ -28,7 +28,7 @@ Comments · suggestions · shares welcome.`;
 	<meta property="og:image:height" content="630" />
 	<meta property="og:image:alt" content="Shipped this Week, October 23, 2026" />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="Shipped this Week — Oct 23, 2026" />
 	<meta name="twitter:description" content="One launch and three new reads, October 17–22. The headline: Agent Discovery Check v2.0.0, live on the Chrome Web Store." />

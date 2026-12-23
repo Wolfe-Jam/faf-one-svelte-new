@@ -36,7 +36,7 @@ Comments · suggestions · shares welcome.`;
 	<meta property="og:image:height" content="630" />
 	<meta property="og:image:alt" content="gemini-faf-mcp v3.1.2: Your GEMINI.md stays yours." />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="Your GEMINI.md stays yours - gemini-faf-mcp v3.1.2" />
 	<meta

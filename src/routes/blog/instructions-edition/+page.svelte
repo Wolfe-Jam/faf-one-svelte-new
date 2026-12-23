@@ -44,7 +44,7 @@ Comments · suggestions welcome.`;
 		content="The Instructions Edition: claude-faf-mcp, faf-mcp and grok-faf-mcp tell the model how their tools fit together"
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="The Instructions Edition - three FAF MCP servers" />
 	<meta

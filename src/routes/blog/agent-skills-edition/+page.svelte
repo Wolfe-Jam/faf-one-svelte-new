@@ -44,7 +44,7 @@ Comments · suggestions welcome.`;
 		content="faf-cli v8.5.0, The Agent Skills Edition: faf knows a skills repo when it sees one"
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="The Agent Skills Edition - faf-cli v8.5.0" />
 	<meta

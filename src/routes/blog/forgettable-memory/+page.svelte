@@ -44,7 +44,7 @@ uvx claude-fafm-sdk --version`;
 		content="Forgettable Memory — claude-fafm-sdk v1.5.1 · convergent delete via tombstones"
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="Forgettable Memory - claude-fafm-sdk v1.5.1" />
 	<meta

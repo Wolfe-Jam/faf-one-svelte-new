@@ -43,7 +43,7 @@ Comments · suggestions welcome.`;
 		content="claude-faf-mcp v7.2.1, The Human Slots Edition: Claude suggests. You confirm."
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="The Human Slots Edition - claude-faf-mcp v7.2" />
 	<meta

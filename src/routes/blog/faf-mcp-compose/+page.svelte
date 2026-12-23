@@ -42,7 +42,7 @@ Comments · suggestions · shares welcome.`;
 		content="The Compose Edition — faf-mcp v3.0.0 · compose, don't port"
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="The Compose Edition - faf-mcp v3.0.0" />
 	<meta

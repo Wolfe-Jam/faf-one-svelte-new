@@ -45,7 +45,7 @@ Comments · suggestions · shares welcome.`;
 		content="The Open Renderers Edition — faf-cli v7.12.0 · consumers compose instead of port"
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="The Open Renderers Edition - faf-cli v7.12.0" />
 	<meta

@@ -49,7 +49,7 @@ Comments · suggestions · shares welcome.`;
 		content="claude-faf-mcp v7.0.0, The Always33 Edition: new era, new engine. Unified scoring in Claude Code, Desktop and claude.ai."
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="The Always33 Edition - claude-faf-mcp v7.0.0" />
 	<meta

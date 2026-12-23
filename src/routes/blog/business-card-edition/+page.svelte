@@ -43,7 +43,7 @@ Comments · suggestions · shares welcome.`;
 		content="faf-cli v8.3, The Business Card Edition: your repo's card says what it is"
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="The Business Card Edition - faf-cli v8.3" />
 	<meta

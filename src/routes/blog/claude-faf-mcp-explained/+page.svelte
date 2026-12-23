@@ -42,7 +42,7 @@ Comments · suggestions welcome.`;
 		content="claude-faf-mcp v7.2.2: FAF defines. MD instructs. AI codes."
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="claude-faf-mcp, Explained - v7.2.2" />
 	<meta

@@ -42,7 +42,7 @@ Don't take our word. Run it.`;
 		content="Provable Receipt — claude-fafm-sdk v1.3.0 · one command proof"
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="Provable Receipt - claude-fafm-sdk v1.3.0" />
 	<meta

@@ -32,7 +32,7 @@ Comments · suggestions welcome.`;
 	<meta property="og:image:height" content="630" />
 	<meta property="og:image:alt" content="Shipped this Week, November 20, 2026: 6 releases across 4 apps" />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="Shipped this Week — Nov 20, 2026" />
 	<meta name="twitter:description" content="6 releases across 4 apps, November 16 – 20. The headline: faf-taf-git 2.7.0, The Red Runs Edition — a red CI run now gets a FAILED receipt." />

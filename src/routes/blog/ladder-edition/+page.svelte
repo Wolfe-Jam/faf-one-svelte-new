@@ -32,7 +32,7 @@ Comments · suggestions · shares welcome.`;
 	<meta property="og:image:height" content="630" />
 	<meta property="og:image:alt" content="The Ladder Edition — faf-cli v8.2.0 · one ladder for every card" />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="The Ladder Edition - faf-cli v8.2.0" />
 	<meta name="twitter:description" content="One ladder for every card: agent.fafa builds the plain cards, and project.faf adds FAF's context." />

@@ -31,7 +31,7 @@ Comments · suggestions · shares welcome.`;
 	<meta property="og:image:height" content="630" />
 	<meta property="og:image:alt" content="gemini-faf-mcp v3.1.0, The New Era Edition — Your project, known to Gemini" />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="The New Era Edition - gemini-faf-mcp v3.1.0" />
 	<meta name="twitter:description" content="Your project, known to Gemini. 13 tools that say what they do, in Gemini CLI and Google Antigravity." />

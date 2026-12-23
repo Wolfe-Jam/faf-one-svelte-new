@@ -32,7 +32,7 @@ Comments · suggestions welcome.`;
 	<meta property="og:image:height" content="630" />
 	<meta property="og:image:alt" content="Shipped this Week, November 15, 2026: 8 releases across 4 apps" />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="Shipped this Week — Nov 15, 2026" />
 	<meta name="twitter:description" content="8 releases across 4 apps, November 6 – 15. The headline: AI suggests, you confirm — FAF no longer writes your project's goal or six W's." />

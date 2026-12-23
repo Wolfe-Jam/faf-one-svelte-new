@@ -40,7 +40,7 @@ Comments · suggestions · shares welcome.`;
 		content="grok-faf-mcp v2.2.4: faf_sync keeps your hand-written files"
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="Your files stay yours - grok-faf-mcp v2.2.4" />
 	<meta

@@ -47,7 +47,7 @@ Comments · suggestions · shares welcome.`;
 		content="The Lineage Edition — rust-faf-mcp v0.8.0 · faf dna: 67% → 83%"
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="The Lineage Edition - rust-faf-mcp v0.8.0" />
 	<meta

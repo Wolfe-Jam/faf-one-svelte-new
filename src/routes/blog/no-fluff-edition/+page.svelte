@@ -43,7 +43,7 @@ Comments · suggestions · shares welcome.`;
 		content="The No-Fluff Edition — grok-faf-mcp v1.10.0 · error: no such verb · that’s the edition."
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="The No-Fluff Edition - grok-faf-mcp v1.10.0" />
 	<meta

@@ -55,7 +55,7 @@ No GitHub Actions workflows (.github/workflows/).`;
 	<meta property="og:image:height" content="630" />
 	<meta property="og:image:alt" content="agents-md-facts v0.2.0: More facts. Nothing taken away." />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="agents-md-facts v0.2.0 - More facts, nothing taken away" />
 	<meta

@@ -65,7 +65,7 @@
 	<meta property="og:title" content="THE GLORY WALL | FAF Meritocracy" />
 	<meta property="og:description" content="Projects scoring 100% on FAF AI-readiness. The trophy room." />
 	<meta property="og:type" content="website" />
-	<meta property="og:image" content="https://faf.one/og-image-1200x630.png?v=2" />
+	<meta property="og:image" content="https://faf.one/og/faf-one-2026-12.png" />
 </svelte:head>
 
 <main class="glory">

@@ -43,7 +43,7 @@ Comments · suggestions · shares welcome.`;
 		content="The Full-Facts Edition — faf-cli v7.10.0 · every slot grounded in the actual repo"
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="The Full-Facts Edition - faf-cli v7.10.0" />
 	<meta

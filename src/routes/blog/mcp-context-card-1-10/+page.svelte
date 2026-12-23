@@ -42,7 +42,7 @@ Comments · suggestions · shares welcome.`;
 		content="The mcp-context-card business card at v1.10.2, light and dark, side by side"
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="mcp-context-card v1.10.2 - context, memory and identity over MCP" />
 	<meta

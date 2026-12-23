@@ -43,7 +43,7 @@ Comments · suggestions · shares welcome.`;
 	<meta property="og:image:height" content="630" />
 	<meta property="og:image:alt" content="faf-cli v8.0.1, The Always33 Edition: same score, everywhere. The Always33 engine, authored by faf-cli v8." />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="The Always33 Edition - faf-cli v8.0.1" />
 	<meta

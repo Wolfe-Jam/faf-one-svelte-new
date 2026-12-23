@@ -47,7 +47,7 @@ Comments · suggestions · shares welcome.`;
 		content="faf-python-sdk v2 and mcpaas.live v1.8, The Always33 Edition: beyond JavaScript, out to the edge. The same score in Python and on mcpaas.live."
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta
 		name="twitter:title"

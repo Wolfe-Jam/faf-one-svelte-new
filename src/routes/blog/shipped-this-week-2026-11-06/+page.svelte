@@ -32,7 +32,7 @@ Comments · suggestions welcome.`;
 	<meta property="og:image:height" content="630" />
 	<meta property="og:image:alt" content="Shipped this Week, November 6, 2026" />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="Shipped this Week — Nov 6, 2026" />
 	<meta name="twitter:description" content="21 releases across 10 apps, October 30 – November 5. The headline: one rule, now the same in five FAF tools — faf replaces only what it can prove it wrote." />

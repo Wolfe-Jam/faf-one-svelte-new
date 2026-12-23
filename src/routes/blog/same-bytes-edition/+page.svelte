@@ -48,7 +48,7 @@ const value = zeph.score(fafText);`;
 		content="The Same Bytes Edition — faf-zeph v0.1.0 · the wasm you install is the wasm in the repo"
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="The Same Bytes Edition - faf-zeph v0.1.0" />
 	<meta
