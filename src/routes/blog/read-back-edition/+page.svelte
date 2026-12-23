@@ -44,7 +44,7 @@ Comments · suggestions · shares welcome.`;
 		content="The Read-Back Edition — grok-faf-voice v0.6.0 · nothing is saved until the holder hears it back and says yes"
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="The Read-Back Edition - grok-faf-voice v0.6.0" />
 	<meta

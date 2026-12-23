@@ -43,7 +43,7 @@ Comments · suggestions welcome.`;
 		content="faf-cli v8.16.0, The Root Edition: project.faf lives in the repo's root folder."
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="The Root Edition - faf-cli v8.16.0" />
 	<meta

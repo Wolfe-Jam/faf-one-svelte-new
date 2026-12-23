@@ -43,7 +43,7 @@ Comments · suggestions welcome.`;
 		content="faf-cli v8.11.0, The Project Facts Edition: the six W's reach every agent."
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="The Project Facts Edition - faf-cli v8.11.0" />
 	<meta

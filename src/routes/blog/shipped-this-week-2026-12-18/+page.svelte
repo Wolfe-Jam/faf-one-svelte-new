@@ -32,7 +32,7 @@ Comments · suggestions welcome.`;
 	<meta property="og:image:height" content="630" />
 	<meta property="og:image:alt" content="Shipped this Week, December 18, 2026: seven releases" />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="Shipped this Week — Dec 18, 2026" />
 	<meta name="twitter:description" content="Seven releases, December 12 – 18. The headline is faf-cli v8.18.0, The Jira Edition: a Jira project gets its own app type, and the app-type table is public." />

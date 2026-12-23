@@ -43,7 +43,7 @@ Comments · suggestions welcome.`;
 		content="faf-cli v8.14.0 and v8.15.0, The Every Stack and Every Command Editions: every stack read from what it declares."
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="The Every Stack and Every Command Editions - faf-cli v8.14.0 · v8.15.0" />
 	<meta

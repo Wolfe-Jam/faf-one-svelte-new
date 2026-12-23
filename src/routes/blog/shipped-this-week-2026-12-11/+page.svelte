@@ -33,7 +33,7 @@ Comments · suggestions welcome.`;
 	<meta property="og:image:height" content="630" />
 	<meta property="og:image:alt" content="Shipped this Week, December 11, 2026: three faf-cli releases" />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="Shipped this Week — Dec 11, 2026" />
 	<meta name="twitter:description" content="Three faf-cli releases, December 5 – 11. The headline is v8.16.0, The Root Edition: project.faf is created only in the repo's root folder." />

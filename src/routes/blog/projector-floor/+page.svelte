@@ -41,7 +41,7 @@ Comments · suggestions welcome.`;
 		content="The Projector Floor — claude-faf-mcp v5.22.0 · same fafContextBlock() as MCP"
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="The Projector Floor - claude-faf-mcp v5.22.0" />
 	<meta

@@ -43,7 +43,7 @@ Comments · suggestions welcome.`;
 		content="faf-cli v8.9.0, The Write-Once Edition: a birth certificate written once"
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="The Write-Once Edition - faf-cli v8.9.0" />
 	<meta

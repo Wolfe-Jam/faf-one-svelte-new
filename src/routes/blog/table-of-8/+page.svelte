@@ -41,7 +41,7 @@ Comments · suggestions · shares welcome.`;
 		content="The Table-of-8 Edition — rust-faf-mcp v0.7.0 · Setup and Sweep confirm AI's side of the bargain"
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="The Table-of-8 Edition - rust-faf-mcp v0.7.0" />
 	<meta

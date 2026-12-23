@@ -44,7 +44,7 @@ Comments · suggestions welcome.`;
 		content="The Agent Card Edition — gemini-faf-mcp v2.6.0 · a real agent identity card"
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="The Agent Card Edition - gemini-faf-mcp v2.6.0" />
 	<meta

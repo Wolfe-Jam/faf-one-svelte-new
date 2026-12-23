@@ -38,7 +38,7 @@ One format. Two edges. One soul.`;
 		content="Memory is vast. .fafm maps it — split dual · yin-yang · orange Nelly · One format. Two edges. One soul."
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="Memory is vast. .fafm maps it" />
 	<meta

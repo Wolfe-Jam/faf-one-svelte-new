@@ -44,7 +44,7 @@ cd your-repo && faf auto`;
 		content="Dart/Flutter knowledge v2 — faf-cli v7.2.1 · pubspec ≠ Flutter"
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="Dart/Flutter knowledge v2 - faf-cli v7.2.1" />
 	<meta

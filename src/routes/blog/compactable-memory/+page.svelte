@@ -49,7 +49,7 @@ uvx claude-fafm-sdk --version`;
 		content="Compactable — claude-fafm-sdk v2.0.0 · epoch compact · no silent zombies"
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="Compactable - claude-fafm-sdk v2.0.0" />
 	<meta

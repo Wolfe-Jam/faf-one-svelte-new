@@ -48,7 +48,7 @@ done_when: CHANGELOG.md has one new section; nothing pushed`;
 	<meta property="og:image:height" content="630" />
 	<meta property="og:image:alt" content="skills-ladder v0.1.1: glue a skill's facts into the skill" />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="skills-ladder: Glue a Skill's Facts Into the Skill" />
 	<meta

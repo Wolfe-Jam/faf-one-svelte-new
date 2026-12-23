@@ -117,7 +117,7 @@ done_when: "RELEASE_NOTES.md lists every pull request merged since the previous 
 	<meta property="og:image:height" content="840" />
 	<meta property="og:image:alt" content="Valid is the floor, not the goal. What an agent needs from a SKILL.md" />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="Beyond Valid: What an Agent Needs From a SKILL.md" />
 	<meta

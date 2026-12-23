@@ -47,7 +47,7 @@ Comments · suggestions · shares welcome.`;
 		content="faf-mcp v4.0.0, The Always33 Edition: one score, every IDE. Unified scoring in Cursor, VS Code, Windsurf and Cline."
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="The Always33 Edition - faf-mcp v4.0.0" />
 	<meta

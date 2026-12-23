@@ -68,7 +68,7 @@ metadata:
 		content="Five agent-card specs drawn as one map: A2A, MCP Server Card, AI Catalog, ARD and .fafa"
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="Pack of Cards - five agent-card specs, mapped" />
 	<meta

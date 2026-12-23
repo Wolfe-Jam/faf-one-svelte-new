@@ -45,7 +45,7 @@ Comments · suggestions · shares welcome.`;
 		content="Matching client — mcp-better v0.5.0 · the peer is two-sided"
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="Matching client completes MRTR - mcp-better v0.5.0" />
 	<meta

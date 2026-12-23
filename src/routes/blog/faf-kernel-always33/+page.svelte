@@ -45,7 +45,7 @@ Comments · suggestions · shares welcome.`;
 		content="faf-kernel v1.1: one kernel, every score. The youngest piece is the engine under all of them. 54 of 54 agree."
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="One kernel, every score - faf-kernel v1.1" />
 	<meta

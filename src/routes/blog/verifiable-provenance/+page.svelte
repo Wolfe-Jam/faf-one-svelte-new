@@ -48,7 +48,7 @@ Optional Ed25519. Not a PKI. Receipt still zero-crypto.`;
 		content="Verifiable Provenance — claude-fafm-sdk v1.4.0 · optional Ed25519"
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="Verifiable Provenance - claude-fafm-sdk v1.4.0" />
 	<meta

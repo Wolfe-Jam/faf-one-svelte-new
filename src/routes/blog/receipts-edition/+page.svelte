@@ -43,7 +43,7 @@ Comments · suggestions welcome.`;
 		content="faf-cli v8.7.0, The Receipts Edition: your Test Receipts, in your terminal"
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="The Receipts Edition - faf-cli v8.7.0" />
 	<meta

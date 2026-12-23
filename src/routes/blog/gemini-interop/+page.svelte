@@ -43,7 +43,7 @@ Comments · suggestions welcome.`;
 		content="The Interop Edition — gemini-faf-mcp v2.7.0 · your .faf writes AGENTS.md and GEMINI.md"
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="The Interop Edition - gemini-faf-mcp v2.7.0" />
 	<meta

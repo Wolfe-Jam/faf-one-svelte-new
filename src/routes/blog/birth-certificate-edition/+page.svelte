@@ -43,7 +43,7 @@ Comments · suggestions welcome.`;
 		content="faf-cli v8.6.0, The Birth Certificate Edition: one birth certificate per project"
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="The Birth Certificate Edition - faf-cli v8.6.0" />
 	<meta

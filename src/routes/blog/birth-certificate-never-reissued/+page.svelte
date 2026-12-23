@@ -38,7 +38,7 @@ Comments · suggestions · shares welcome.`;
 	<meta property="og:image:height" content="630" />
 	<meta property="og:image:alt" content="faf-mcp v4.1.2: One birth certificate. Never reissued." />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="One birth certificate, never reissued - faf-mcp v4.1.2" />
 	<meta

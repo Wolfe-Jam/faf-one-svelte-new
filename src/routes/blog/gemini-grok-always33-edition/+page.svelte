@@ -47,7 +47,7 @@ Comments · suggestions · shares welcome.`;
 		content="gemini-faf-mcp v3 and grok-faf-mcp v2, The Always33 Edition: same score in Gemini and Grok. One engine, across frontier models."
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta
 		name="twitter:title"

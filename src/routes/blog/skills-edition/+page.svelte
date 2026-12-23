@@ -44,7 +44,7 @@ Comments · suggestions welcome.`;
 		content="faf-cli v8.4.0, The Skills Edition: faf knows skills"
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="The Skills Edition - faf-cli v8.4.0" />
 	<meta

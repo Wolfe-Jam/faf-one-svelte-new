@@ -41,7 +41,7 @@ cd your-module && faf auto`;
 	<meta property="og:image:height" content="630" />
 	<meta property="og:image:alt" content="The Go Edition — faf-cli v7.3.0 · go.mod alone ≠ backend" />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="The Go Edition - faf-cli v7.3.0" />
 	<meta

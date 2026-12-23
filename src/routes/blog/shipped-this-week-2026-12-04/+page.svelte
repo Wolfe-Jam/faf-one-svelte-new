@@ -34,7 +34,7 @@ Comments · suggestions welcome.`;
 	<meta property="og:image:height" content="630" />
 	<meta property="og:image:alt" content="Shipped this Week, two weeks to December 4, 2026: 17 releases across 7 apps" />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="Shipped this Week — Dec 4, 2026" />
 	<meta name="twitter:description" content="17 releases across 7 apps over two weeks, November 21 – December 4. The headline: faf-cli 8.13.0, The Every Repo Edition, then The Same Bytes Edition for the MCP servers." />

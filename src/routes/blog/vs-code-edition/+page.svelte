@@ -42,7 +42,7 @@ Comments · suggestions · shares welcome.`;
 		content="The VS Code Edition — faf-cli v7.11.0 · computeDrift() from faf-cli"
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="The VS Code Edition - faf-cli v7.11.0" />
 	<meta

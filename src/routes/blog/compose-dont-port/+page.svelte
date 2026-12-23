@@ -41,7 +41,7 @@ Comments · suggestions · shares welcome.`;
 		content="Compose, don't port — one author: AGENTS.md, CLAUDE.md, GEMINI.md, .cursorrules from project.faf"
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="Compose, don't port — what faf-cli and .FAF Context mean" />
 	<meta

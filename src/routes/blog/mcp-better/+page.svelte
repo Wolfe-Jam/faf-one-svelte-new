@@ -41,7 +41,7 @@ cargo install mcp-better --version 0.2.0
 		content="mcp-better v0.2.0 — BETTER textbook · built for 7/28 · MCP + AAIF"
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="mcp-better v0.2.0 — BETTER textbook for 7/28" />
 	<meta

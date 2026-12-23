@@ -79,7 +79,7 @@ Comments · suggestions welcome.`;
 		content="The Fixed Deal Edition — slash-tokens v1.6.5 · Solo $20 mailbox, 10% waived. Team $39 for the data."
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 
 	<meta

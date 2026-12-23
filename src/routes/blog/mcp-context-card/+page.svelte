@@ -43,7 +43,7 @@ Comments · suggestions · shares welcome.`;
 		content="mcp-context-card v1.0.0 — AGENTS.md, memory, identity readable by any MCP client"
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="mcp-context-card v1.0.0 — a project's context over MCP" />
 	<meta

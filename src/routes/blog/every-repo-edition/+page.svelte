@@ -44,7 +44,7 @@ Comments · suggestions welcome.`;
 		content="faf-cli v8.13.0, The Every Repo Edition: knows Cargo workspaces and Agent Plugins."
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:site" content="@fafformat" />
+	<meta name="twitter:site" content="@wolfe_jam" />
 	<meta name="twitter:creator" content="@wolfe_jam" />
 	<meta name="twitter:title" content="The Every Repo Edition - faf-cli v8.13.0" />
 	<meta
