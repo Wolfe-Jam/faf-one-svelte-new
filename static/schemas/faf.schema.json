@@ -2,15 +2,15 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://faf.one/schemas/faf.schema.json",
   "title": "FAF Context (.faf)",
-  "description": "The .faf (Foundational AI-context Format): a portable, scored, YAML project-context file for AI. IANA media type application/vnd.faf+yaml (registered 2025-10-31). Structure follows the faf-cli Mk4 slot model (project meta + 6-W human context + technology stack + monorepo/enterprise). Forward-compatible: unknown keys are permitted at every level. A stack/monorepo slot value is either a detected string or the sentinel \"slotignored\" (not applicable for the project's app type). Legacy on-wire keys and their Mk4 canonical aliases are both accepted.",
+  "description": "The .faf (Foundational AI-context Format): a portable, scored, YAML project-context file for AI. IANA media type application/vnd.faf+yaml (registered 2025-10-30). Structure follows the faf-cli Mk4 slot model (project meta + 6-W human context + technology stack + monorepo/enterprise). Forward-compatible: unknown keys are permitted at every level. A stack/monorepo slot value is either a detected string or the sentinel \"slotignored\" (not applicable for the project's app type). Legacy on-wire keys and their Mk4 canonical aliases are both accepted.",
   "type": "object",
   "required": ["faf_version", "project"],
   "additionalProperties": true,
   "properties": {
     "faf_version": {
       "type": "string",
-      "description": "Format/generator version, e.g. \"2.5.0\".",
-      "examples": ["2.5.0"]
+      "description": "Format version of this file: \"3.0\" for files written today; \"2.5.0\" files still parse.",
+      "examples": ["3.0"]
     },
     "project": {
       "type": "object",
@@ -33,11 +33,11 @@
       "additionalProperties": true,
       "properties": {
         "who": { "type": "string", "description": "Who is this for?" },
-        "what": { "type": "string", "description": "What are they building?" },
+        "what": { "type": "string", "description": "What is it?" },
         "why": { "type": "string", "description": "Why does it exist?" },
         "where": { "type": "string", "description": "Where does it run?" },
         "when": { "type": "string", "description": "When was it started / timeline." },
-        "how": { "type": "string", "description": "How is it built?" }
+        "how": { "type": "string", "description": "How does it work? The mechanism, and the choice that shapes the code." }
       }
     },
     "stack": {

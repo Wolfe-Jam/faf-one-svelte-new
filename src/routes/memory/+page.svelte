@@ -101,7 +101,7 @@
 						>faf-memory-mcp on PyPI</a
 					></strong
 				>
-				— v0.1.1, the local <code>.fafm</code> file over MCP · complementary to the hosted namepoint
+				— v0.1.2, the local <code>.fafm</code> file over MCP · complementary to the hosted namepoint
 			</li>
 			<li><strong>Hosted backend live</strong> — <code>memory.faf.one/mcp</code> (<code>get_soul</code> / <code>write_soul</code>)</li>
 			<li>
@@ -121,7 +121,7 @@
 
 	<section class="content">
 		<h2>In chat</h2>
-		<p><strong>A.</strong> Install — Claude: <code>claude plugin install faf-memory<span>@</span>claude-community</code></p>
+		<p><strong>A.</strong> Install — Claude: <code>claude plugin marketplace add Wolfe-Jam/faf-plugins</code>, then <code>claude plugin install faf-memory<span>@</span>faf-plugins</code></p>
 		<p>Cursor · Grok · any host — same JSON. Cursor: <code>~/.cursor/mcp.json</code>. Grok: <code>.mcp.json</code> (Grok also reads Cursor’s file).</p>
 		<pre>{`{
   "mcpServers": {
