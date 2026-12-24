@@ -5,6 +5,17 @@
 
 export const posts = [
 	{
+		slug: 'blog/from-creator-to-founder',
+		title: 'From Creator to Founder',
+		date: 'December 23, 2026',
+		timestamp: '2026-12-23',
+		excerpt:
+			"Model. Context. Protocol. I focused on one. The story of FAF, from .prj on the Amiga to Faf One, Inc.",
+		emoji: '🧡',
+		category: 'Story',
+		ticker: 'From Creator to Founder: Faf One, Inc. is official'
+	},
+	{
 		slug: 'blog/shipped-this-week-2026-12-18',
 		title: 'Shipped this Week — Dec 18, 2026',
 		version: 'December 12 – 18, 2026',
