@@ -1010,7 +1010,7 @@ export const posts = [
 		date: 'August 15, 2026',
 		timestamp: '2026-08-15',
 		excerpt:
-			'etch writes the file so memory survives the process. Plugin install matches live faf-memory on claude-community. Guide: memory.faf.one.',
+			'etch writes the file so memory survives the process. The Claude plugin is in the FAF marketplace, faf-plugins. Guide: memory.faf.one.',
 		emoji: '🏁',
 		category: 'Release'
 	},

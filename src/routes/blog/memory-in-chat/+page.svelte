@@ -6,7 +6,7 @@
 AI memory that lives in a file your chat can etch and recall.
 
 etch writes the file so memory survives the process.
-Plugin install matches live faf-memory@claude-community.
+Claude plugin: faf-memory@faf-plugins.
 
 Local .fafm · complementary to the hosted namepoint
 
@@ -22,12 +22,12 @@ Comments · suggestions · shares welcome.`;
 	<title>Memory in chat - faf-memory-mcp v0.1.1 | FAF</title>
 	<meta
 		name="description"
-		content="etch writes the file so memory survives the process. Plugin install matches live faf-memory on claude-community."
+		content="etch writes the file so memory survives the process. The Claude plugin is in the FAF marketplace, faf-plugins."
 	/>
 	<meta property="og:title" content="Memory in chat — faf-memory-mcp v0.1.1" />
 	<meta
 		property="og:description"
-		content="etch writes the file so memory survives the process. Plugin install matches live faf-memory on claude-community."
+		content="etch writes the file so memory survives the process. The Claude plugin is in the FAF marketplace, faf-plugins."
 	/>
 	<meta property="og:type" content="article" />
 	<meta property="og:url" content="https://faf.one/blog/memory-in-chat" />
@@ -36,7 +36,7 @@ Comments · suggestions · shares welcome.`;
 	<meta name="twitter:title" content="Memory in chat — faf-memory-mcp v0.1.1" />
 	<meta
 		name="twitter:description"
-		content="etch writes the file so memory survives the process. Plugin install matches live faf-memory on claude-community."
+		content="etch writes the file so memory survives the process. The Claude plugin is in the FAF marketplace, faf-plugins."
 	/>
 	<meta name="twitter:image" content="https://faf.one/blog/memory-in-chat-hero.png?v=2" />
 </svelte:head>
@@ -70,15 +70,15 @@ Comments · suggestions · shares welcome.`;
 	<article class="post-content">
 		<section class="intro">
 			<p class="lead">
-				<strong>TL;DR:</strong> etch writes the file so memory survives the process. Plugin install
-				matches live <code>faf-memory<span>@</span>claude-community</code>.
+				<strong>TL;DR:</strong> etch writes the file so memory survives the process. The Claude
+				plugin is in the FAF marketplace, <code>faf-plugins</code>.
 			</p>
 		</section>
 
 		<section>
 			<h2>ABC</h2>
 			<p>
-				<strong>A.</strong> Install — Claude: <code>claude plugin install faf-memory<span>@</span>claude-community</code>.
+				<strong>A.</strong> Install — Claude: <code>claude plugin marketplace add Wolfe-Jam/faf-plugins</code>, then <code>claude plugin install faf-memory<span>@</span>faf-plugins</code>.
 				Cursor · Grok · any host: same JSON on
 				<a href="https://memory.faf.one">memory.faf.one</a>.
 			</p>
