@@ -63,6 +63,10 @@ Current download totals: https://faf.one/downloads
 - faf-mcp is in [awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers/pull/1612) and [awesome-devops-mcp-servers](https://github.com/rohitg00/awesome-devops-mcp-servers/pull/20).
 - Also on [mcpservers.org](https://mcpservers.org/servers/wolfe-jam/claude-faf-mcp), [PulseMCP](https://pulsemcp.com), [Glama](https://glama.ai/mcp/servers) and [Grokipedia](https://grokipedia.com/page/faf-file-format)
 
+## AI ratings
+
+- Average AI rating: 9.3/10 (Claude 9.5, OpenAI Codex 9, Google Gemini 9.5, September 2025): https://faf.one/press-release
+
 ## More
 
 - Spec, in plain words: https://faf.one/spec
