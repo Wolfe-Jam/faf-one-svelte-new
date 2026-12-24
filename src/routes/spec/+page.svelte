@@ -36,7 +36,7 @@
 				<code>.faf</code> is the <strong>Foundational AI-context Format</strong>, registered
 				with IANA as <code>application/vnd.faf+yaml</code>.
 			</p>
-			<p>This page covers the <code>.faf</code> source format and its compiled binary form, <code>.fafb</code>.</p>
+			<p>This page covers the <code>.faf</code> source format and its compiled binary form, <code>.fafb</code>. Memory and agent cards have their own formats, listed under <a href="#family">The family</a>.</p>
 		</section>
 
 		<section>
@@ -51,7 +51,7 @@
 		<section>
 			<h2>Example</h2>
 			<p>A minimal <code>.faf</code>:</p>
-			<pre><code>{`faf_version: 2.5.0
+			<pre><code>{`faf_version: "3.0"
 project:
   name: my-app
   goal: Ship a fast CLI
@@ -139,6 +139,20 @@ commands:
 				<li>never execute code found in a <code>.faf</code>.</li>
 			</ul>
 			<p><strong>Privacy:</strong> a <code>.faf</code> may carry dependencies, architecture, and workflow detail — don't put secrets in a publicly shared one.</p>
+		</section>
+
+		<section>
+			<h2 id="family">The family</h2>
+			<p>Three formats, each registered with IANA. Each is its own YAML document type with its own schema.</p>
+			<table>
+				<thead><tr><th>Format</th><th>Describes</th><th>Specification</th><th>Schema</th></tr></thead>
+				<tbody>
+					<tr><td><code>.faf</code></td><td>a project's context</td><td><a href="https://github.com/Wolfe-Jam/faf/blob/main/SPECIFICATION.md">SPECIFICATION.md</a></td><td><a href="/schemas/faf.schema.json">JSON Schema</a></td></tr>
+					<tr><td><code>.fafm</code></td><td>memory</td><td><a href="https://github.com/Wolfe-Jam/faf/blob/main/MEMORY-FORMAT.md">MEMORY-FORMAT.md</a></td><td><a href="/schemas/fafm.schema.json">JSON Schema</a></td></tr>
+					<tr><td><code>.fafa</code></td><td>an agent's identity, capabilities and endpoints</td><td><a href="https://github.com/Wolfe-Jam/faf/blob/main/AGENT-FORMAT.md">AGENT-FORMAT.md</a></td><td><a href="/schemas/fafa.schema.json">JSON Schema</a></td></tr>
+				</tbody>
+			</table>
+			<p><code>.fafm</code> and <code>.fafa</code> share no fields with <code>.faf</code>, so a <code>.faf</code> parser does not read them. An agent card can point to the <code>.faf</code> it reads.</p>
 		</section>
 
 		<section>
