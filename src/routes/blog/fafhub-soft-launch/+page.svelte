@@ -51,7 +51,7 @@ One call returns a public repo's facts, with a score, pinned to a commit.`;
 
 	<article class="post-content">
 		<section class="intro">
-			<p class="lead"><strong>TL;DR:</strong> fafHub is live in a soft launch. Give it a public GitHub repo and one call returns the project's facts as a small typed file, with a score, pinned to a commit. Listing a repo is free.</p>
+			<p class="lead"><strong>TL;DR:</strong> <a href="https://fafhub.one">fafHub</a> is live in a soft launch. Give it a public GitHub repo and one call returns the project's facts as a small typed file, with a score, pinned to a commit. Listing a repo is free.</p>
 		</section>
 
 		<section>
@@ -71,11 +71,12 @@ One call returns a public repo's facts, with a score, pinned to a commit.`;
   name: hono
   goal: ""
   main_language: TypeScript
-  type: library
+  type: library  # found: package.json main (no bin)
 commands:
   build: pnpm run build
   test: pnpm run test
   lint: pnpm run lint`}</code></pre>
+			<p>The score and the commit come back in the response headers: add <code>-i</code> to see them.</p>
 			<p>At that commit, hono's README.md and package.json come to 16,231 bytes. The fafHub answer is 1,053. It's a first read, not a replacement: the files say more.</p>
 		</section>
 
@@ -83,16 +84,19 @@ commands:
 			<h2>Why hono's score went down</h2>
 			<p>FAF scores context. It uses slots: the language, the build, the goal, who it's for, why it exists. A slot is filled or it's empty, and the score is how many are filled.</p>
 			<p>Many repos have .md files and hope AI will work out the rest. We score the context, so you and AI can both see what's missing.</p>
-			<p>At first we tried to fill the slots automatically (more about that below). hono, a web framework, shows what happened. Its score on fafHub was 67, then 58, and now it's 33:</p>
+			<p>At first we tried to fill the slots automatically (more about that below). hono, a web framework, shows what happened. Its score on fafHub was 67%, then 58, and now it's 33%:</p>
 			<pre><code>{`curl https://fafhub.one/github.com/honojs/hono/log`}</code></pre>
 			<p>hono didn't get worse. fafHub stopped guessing.</p>
 			<p>An early version pasted hono's GitHub tagline into two different slots, and gave <code>npm run build</code> for a project that uses pnpm. Those slots were full, so the score was higher. The file wasn't better.</p>
-			<p>33 is the lowest of the three: 4 of 12 slots filled. But it's the truth, and that's all that counts with FAF.</p>
+			<p>33% is the lowest of the three: 4 of the 12 slots that apply to a library are filled. But it's the truth, and that's all that counts with FAF.</p>
 			<p>Guesses are no longer used for the project owner's answers. fafHub fills in what the code declares and leaves the rest empty. A blank goal now means one thing: the owner hasn't answered yet. So a well-known repo can score low, and it says nothing about the quality of the project.</p>
 			<p>That's why we build context with the human owning this part of the loop, not half-heartedly in it.</p>
 			<blockquote><strong>Own your project, and tell AI about it as best you can. AI will reward you with better code.</strong></blockquote>
-			<p>When the project owner fills in the rest, it shows. faf-cli's own file scores 100:</p>
-			<pre><code>{`curl https://fafhub.one/github.com/Wolfe-Jam/faf-cli@1280fbc`}</code></pre>
+			<p>When the project owner fills in the rest, it shows. faf-cli's own file scores 100%:</p>
+			<pre><code>{`curl -sI https://fafhub.one/github.com/Wolfe-Jam/faf-cli@1280fbc | grep -i '^x-faf-s'`}</code></pre>
+			<pre><code>{`x-faf-score: 100
+x-faf-source-sha: 1280fbc9d07da6b1fc8f57cfad2e3fea05db64a7`}</code></pre>
+			<p>Drop the <code>-I</code> and the <code>grep</code> to get the file itself.</p>
 			<p>The score can be checked: run <code>faf score</code> on the same file and the number is the same.</p>
 		</section>
 
@@ -122,7 +126,7 @@ commands:
 			<ul>
 				<li><strong>It works today</strong> for public GitHub repos, free. Advanced, launching soon, works on all repos, public and private.</li>
 				<li><strong>Very large repos may not answer yet.</strong></li>
-				<li><strong>Project types can be wrong</strong>, most often for unusual projects such as compilers. When fafHub can't tell, it says <code>library</code> and marks it as a fallback. Reports help.</li>
+				<li><strong>fafHub starts with <code>library</code>, then adjusts the type to match what it finds.</strong> The file names the signal it used, or says it's a fallback, so you can check it. It can be wrong, even for well-known projects. Reports help.</li>
 				<li><strong>Coming next:</strong> receipts per commit, and Advanced, a monthly plan for teams that want their context kept in step with the code. Want early access? Email "Join the testing" and add a note if you wish to: <a href="mailto:team@faf.one?subject=Join%20the%20testing">team@faf.one</a>.</li>
 			</ul>
 		</section>
