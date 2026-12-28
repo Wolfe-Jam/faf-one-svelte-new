@@ -5,6 +5,17 @@
 
 export const posts = [
 	{
+		slug: 'blog/fafhub-soft-launch',
+		title: "fafHub is live: GitHub hosts the code, fafHub hosts its context",
+		date: 'December 28, 2026',
+		timestamp: '2026-12-28',
+		excerpt:
+			"fafHub is live in a soft launch. Give it a public GitHub repo and one call returns the project's facts as a small typed file, with a score, pinned to a commit.",
+		emoji: '☑️',
+		category: 'Launch',
+		ticker: 'fafHub is live: GitHub hosts the code, fafHub hosts its context'
+	},
+	{
 		slug: 'blog/from-creator-to-founder',
 		title: 'From Creator to Founder',
 		date: 'December 23, 2026',
