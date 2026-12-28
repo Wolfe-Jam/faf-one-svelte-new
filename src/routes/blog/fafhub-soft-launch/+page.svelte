@@ -48,6 +48,7 @@ One call returns a public repo's facts, with a score, pinned to a commit.`;
 			<h2>The problem</h2>
 			<p>An agent that meets a repo for the first time has to work out what it's looking at. It opens the README, the manifest and the CI folder, and pieces together the language, the project type and how to run the tests. The next agent does the same again.</p>
 			<blockquote><strong>The Issue: AI pieces things together, facts, prose, and it guesses. Ask it.</strong></blockquote>
+			<p>When AI has to guess, the guess gets used. Over time that guess can change, and that causes silent drift. FAF stops that drift with a confirmed fact.</p>
 			<p>The language, stack, project type, build and tests can be written down once, given an address, and fetched in seconds, on demand.</p>
 		</section>
 
