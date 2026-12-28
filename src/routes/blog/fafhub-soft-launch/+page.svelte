@@ -48,7 +48,8 @@ One call returns a public repo's facts, with a score, pinned to a commit.`;
 			<h2>The problem</h2>
 			<p>An agent that meets a repo for the first time has to work out what it's looking at. It opens the README, the manifest and the CI folder, and pieces together the language, the project type and how to run the tests. The next agent does the same again.</p>
 			<blockquote><strong>The Issue: AI pieces things together, facts, prose, and it guesses. Ask it.</strong></blockquote>
-			<p>When AI has to guess, the guess gets used. Over time that guess can change, and that causes silent drift. FAF stops that drift with a confirmed fact.</p>
+			<p>When AI has to guess, the guess gets used. Over time that guess can change, and that causes silent drift.</p>
+			<p>Many projects are built on these guesses, and nobody is checking them, because they aren't written down in the repo. They're the lines and meanings AI infers across a project. FAF stops that drift with a confirmed fact.</p>
 			<p>The language, stack, project type, build and tests can be written down once, given an address, and fetched in seconds, on demand.</p>
 		</section>
 
@@ -92,6 +93,7 @@ commands:
 			<blockquote><strong>Lesson: A low score tells you what to fix.</strong></blockquote>
 			<p>So we stopped trying to do it without the human, and made the human part the good part. We discovered that an interview is fun. Run <code>faf go</code> in the terminal, or let Claude ask the questions. The suggestions are collected from your repo, and each one shows its source. They're not guesses anymore, because nothing is used until you say so. They're only there to help. You decide what each one says, and you confirm it. One key or one click, and it's a human-verified slot that counts toward the score. When project.faf is committed, git shows who committed each answer, and when.</p>
 			<p>That works at the start of a project, or as a review of one that already exists. AI brings what the code can tell it. The human brings what only they know. Together, the score can go from a low number all the way to 100%, and every answer in it is one somebody stands behind.</p>
+			<p>When the goal is described by the six W's, AI can tailor every decision in the code to that goal, while being reminded of the language, stack, build and tests at the same time.</p>
 			<p>fafHub now works the same way. It fills in what the code declares and leaves the rest for the project owner. With Fast track, we go through those answers with you.</p>
 		</section>
 
