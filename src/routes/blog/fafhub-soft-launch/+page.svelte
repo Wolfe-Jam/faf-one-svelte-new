@@ -36,7 +36,17 @@ One call returns a public repo's facts, with a score, pinned to a commit.`;
 	</header>
 
 	<div class="hero-image">
-		<img src="/blog/fafhub-soft-launch-hero.png" width="1200" height="630" alt="fafHub: GitHub hosts the code. fafHub hosts its context. fafhub.one. Fast track: free." />
+		<video
+			src="/blog/fafhub-soft-launch.mp4"
+			poster="/blog/fafhub-soft-launch-hero.png"
+			width="1200"
+			height="630"
+			autoplay
+			loop
+			muted
+			playsinline
+			aria-label="8-second film: the fafHub logo, a smiley joined by two lines to an orange dot and a cyan dot. GitHub hosts the code. fafHub hosts its context. fafhub.one. Fast track: free."
+		></video>
 	</div>
 
 	<article class="post-content">
@@ -190,7 +200,7 @@ commands:
 		overflow: hidden;
 		margin: 0 0 2.5rem;
 	}
-	.hero-image img {
+	.hero-image video {
 		display: block;
 		width: 100%;
 		height: auto;
