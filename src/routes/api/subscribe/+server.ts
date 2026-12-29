@@ -1,8 +1,9 @@
 /**
  * 📧 Email Subscribe Endpoint
  *
- * Simple model (no Resend Audience): notify team@ via Resend send,
- * then a short auto-reply to the subscriber. Formspree is backup only.
+ * Saves the sign-up in our own list and emails the person a link to confirm it (/news/<id>);
+ * team@ hears once they have. If the list or that email fails, team@ is told straight away
+ * and the person gets a short reply, so no sign-up is lost. Formspree is backup only.
  *
  * Same spine as contact: RESEND_API_KEY + team@faf.one inbox.
  */
@@ -10,8 +11,10 @@
 import type { RequestHandler } from './$types';
 import { Resend } from 'resend';
 import { RESEND_API_KEY } from '$app/env/private';
-import { sendAutoReply } from '#lib/emails/auto-reply.js';
+import { sendAutoReply, sendNewsLink } from '#lib/emails/auto-reply.js';
 import { allowPost, escapeHtml } from '#lib/emails/form-guard.js';
+import { newsDb } from '#lib/news/db.js';
+import { notMailed, signUp } from '#lib/news/list.js';
 
 /** Same Formspree form as downloads — backup if Resend send fails. */
 const FORMSPREE_URL = 'https://formspree.io/f/xnngaegg';
@@ -77,6 +80,23 @@ async function notifyTeam(client: Resend, email: string, source: string): Promis
 	return { ok: true };
 }
 
+/** True once the sign-up is saved and its email has gone (or already went today). */
+async function saveSignUp(client: Resend, email: string, source: string): Promise<boolean> {
+	const db = newsDb();
+	if (!db) return false;
+	try {
+		const person = await signUp(db, email, source);
+		if (!person) return true;
+		const error = await sendNewsLink(client, person);
+		if (!error) return true;
+		console.error('❌ News link not sent:', error);
+		await notMailed(db, person.id);
+	} catch (err) {
+		console.error('❌ News list failed:', err instanceof Error ? err.message : err);
+	}
+	return false;
+}
+
 export const POST: RequestHandler = async ({ request, getClientAddress }) => {
 	try {
 		const body = await request.json().catch(() => ({}));
@@ -93,6 +113,9 @@ export const POST: RequestHandler = async ({ request, getClientAddress }) => {
 
 		const client = getResend();
 		if (client) {
+			if (await saveSignUp(client, email, source)) {
+				return Response.json({ message: 'Check your email', subscribed: true, confirm: true });
+			}
 			const team = await notifyTeam(client, email, source);
 			if (team.ok) {
 				await sendAutoReply(client, email, 'subscribe');

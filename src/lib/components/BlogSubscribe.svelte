@@ -10,6 +10,7 @@
 	let website = $state('');
 	/** @type {'idle' | 'loading' | 'success' | 'error'} */
 	let status = $state('idle');
+	let mustConfirm = $state(false);
 
 	/** @param {Event} e */
 	async function handleSubmit(e) {
@@ -24,6 +25,7 @@
 			});
 			const data = await res.json().catch(() => ({}));
 			if (!res.ok || data?.subscribed === false) throw new Error(data?.error || 'fail');
+			mustConfirm = data?.confirm === true;
 			status = 'success';
 			email = '';
 		} catch {
@@ -37,7 +39,7 @@
 
 <div class="loop">
 	{#if status === 'success'}
-		<p class="ok">You're on the list.</p>
+		<p class="ok">{mustConfirm ? 'Almost there: check your email and confirm.' : "You're on the list."}</p>
 	{:else}
 		<form class="row" onsubmit={handleSubmit}>
 			<BotTrap bind:value={website} />

@@ -49,26 +49,54 @@ const page = (body: string) => `<!DOCTYPE html><html><body style="margin:0;paddi
 </table>
 </body></html>`;
 
-export async function sendAutoReply(client: Resend, to: string, form: keyof typeof REPLIES): Promise<void> {
-	if (!allow(`reply:${form}:${String(to).toLowerCase()}`, 1, DAY)) return;
+/** Sends from team@faf.one. Returns what went wrong, or null; it never throws or hangs. */
+async function send(client: Resend, to: string, subject: string, body: string): Promise<string | null> {
 	let timer: ReturnType<typeof setTimeout> | undefined;
 	const late = new Promise<{ error: { message: string } }>((done) => {
 		timer = setTimeout(() => done({ error: { message: 'no answer in time' } }), WAIT_MS);
 	});
 	try {
 		// The Resend client returns its errors; only a network failure is thrown.
-		const send = client.emails.send({
+		const mail = client.emails.send({
 			from: 'James @ FAF <team@faf.one>',
 			replyTo: 'team@faf.one',
 			to,
-			subject: REPLIES[form].subject,
-			html: page(REPLIES[form].html)
+			subject,
+			html: page(body)
 		});
-		const { error } = await Promise.race([send, late]);
-		if (error) console.warn(`⚠️ Auto-reply failed (${form}):`, error.message);
+		const { error } = await Promise.race([mail, late]);
+		return error ? error.message : null;
 	} catch (err) {
-		console.warn(`⚠️ Auto-reply failed (${form}):`, err instanceof Error ? err.message : err);
+		return err instanceof Error ? err.message : String(err);
 	} finally {
 		clearTimeout(timer);
 	}
+}
+
+export async function sendAutoReply(client: Resend, to: string, form: keyof typeof REPLIES): Promise<void> {
+	if (!allow(`reply:${form}:${String(to).toLowerCase()}`, 1, DAY)) return;
+	const error = await send(client, to, REPLIES[form].subject, REPLIES[form].html);
+	if (error) console.warn(`⚠️ Auto-reply failed (${form}):`, error);
+}
+
+/** The email a sign-up sends: a link to confirm, or for someone already on the list, a link to leave. */
+export async function sendNewsLink(client: Resend, to: { id: string; email: string; confirmed_at: number | null }): Promise<string | null> {
+	const link = `https://faf.one/news/${to.id}`;
+	if (to.confirmed_at) {
+		return send(
+			client,
+			to.email,
+			"You're already signed up",
+			`You're already on the list for FAF news, so there's nothing to do.<br><br>
+        Want to leave? <a href="${link}" style="color:#FF6B35;">Take me off the list</a>.`
+		);
+	}
+	return send(
+		client,
+		to.email,
+		'Confirm your sign-up for FAF news',
+		`Please confirm that you'd like FAF news by email.<br><br>
+        <a href="${link}" style="display:inline-block;background:#FF6B35;color:#111;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:6px;">Confirm my sign-up</a><br><br>
+        Didn't sign up? Ignore this email and you won't be added.`
+	);
 }
