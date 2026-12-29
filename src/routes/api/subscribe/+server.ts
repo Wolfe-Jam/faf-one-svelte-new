@@ -2,7 +2,7 @@
  * 📧 Email Subscribe Endpoint
  *
  * Simple model (no Resend Audience): notify team@ via Resend send,
- * optional short auto-reply to the subscriber. Formspree is backup only.
+ * then a short auto-reply to the subscriber. Formspree is backup only.
  *
  * Same spine as contact: RESEND_API_KEY + team@faf.one inbox.
  */
@@ -10,6 +10,7 @@
 import type { RequestHandler } from './$types';
 import { Resend } from 'resend';
 import { RESEND_API_KEY } from '$app/env/private';
+import { sendAutoReply } from '#lib/emails/auto-reply';
 
 /** Same Formspree form as downloads — backup if Resend send fails. */
 const FORMSPREE_URL = 'https://formspree.io/f/xnngaegg';
@@ -75,36 +76,6 @@ async function notifyTeam(client: Resend, email: string, source: string): Promis
 	return { ok: true };
 }
 
-function sendAutoReply(client: Resend, email: string): void {
-	client.emails
-		.send({
-			from: 'James @ FAF <team@faf.one>',
-			to: email,
-			subject: "You're on the list",
-			html: `<!DOCTYPE html><html><body style="margin:0;padding:0;background:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
-<table width="100%" cellpadding="0" cellspacing="0" style="padding:40px 20px;">
-  <tr><td align="center">
-    <table width="560" cellpadding="0" cellspacing="0">
-      <tr><td style="padding-bottom:24px;">
-        <img src="https://faf.one/orange-smiley.svg" width="48" height="48" alt="FAF" style="display:block;" />
-      </td></tr>
-      <tr><td style="font-size:18px;font-weight:700;color:#111;padding-bottom:12px;">Hey,</td></tr>
-      <tr><td style="font-size:15px;color:#444;line-height:1.6;padding-bottom:20px;">
-        You're on the list. New posts land when they ship — no spam.<br><br>
-        Latest always at <a href="https://faf.one/blog" style="color:#FF6B35;text-decoration:none;">faf.one/blog</a>.
-      </td></tr>
-      <tr><td style="font-size:14px;color:#888;border-top:1px solid #eee;padding-top:16px;">
-        — James<br>
-        <span style="color:#bbb;font-size:12px;">faf.one</span>
-      </td></tr>
-    </table>
-  </td></tr>
-</table>
-</body></html>`
-		})
-		.catch((err: Error) => console.warn('⚠️ Subscribe auto-reply failed (non-critical):', err.message));
-}
-
 export const POST: RequestHandler = async ({ request }) => {
 	try {
 		const body = await request.json().catch(() => ({}));
@@ -119,7 +90,7 @@ export const POST: RequestHandler = async ({ request }) => {
 		if (client) {
 			const team = await notifyTeam(client, email, source);
 			if (team.ok) {
-				sendAutoReply(client, email);
+				await sendAutoReply(client, email, 'subscribe');
 				console.log(`✅ New subscriber (Resend → team@): ${email} from ${source}`);
 				return Response.json({ message: 'Subscribed!', subscribed: true, via: 'resend' });
 			}
