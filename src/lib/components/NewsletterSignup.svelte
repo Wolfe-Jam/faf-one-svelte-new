@@ -1,10 +1,13 @@
 <script lang="ts">
+	import BotTrap from './BotTrap.svelte';
+
 	interface Props {
 		variant?: 'footer' | 'blog';
 	}
 	let { variant = 'footer' }: Props = $props();
 
 	let email = $state('');
+	let website = $state('');
 	let status = $state<'idle' | 'loading' | 'success' | 'error'>('idle');
 
 	async function handleSubmit(e: Event) {
@@ -16,7 +19,7 @@
 			const res = await fetch('/api/subscribe', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-				body: JSON.stringify({ email: email.trim(), source: `faf.one/${variant}` })
+				body: JSON.stringify({ email: email.trim(), source: `faf.one/${variant}`, website })
 			});
 
 			const data = await res.json().catch(() => ({}));
@@ -41,6 +44,7 @@
 			<p class="blog-success">🧡 You're in. New posts will land in your inbox.</p>
 		{:else}
 			<form class="blog-form" onsubmit={handleSubmit}>
+				<BotTrap bind:value={website} />
 				<input
 					type="email"
 					bind:value={email}
@@ -65,6 +69,7 @@
 			<p class="footer-success">🧡 Subscribed!</p>
 		{:else}
 			<form class="footer-form" onsubmit={handleSubmit}>
+				<BotTrap bind:value={website} />
 				<input
 					type="email"
 					bind:value={email}

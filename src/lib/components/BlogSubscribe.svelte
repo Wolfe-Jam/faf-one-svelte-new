@@ -4,7 +4,10 @@
 	 * "Stay in the loop: [email] [Subscribe]"
 	 * Theme-aware: light = white field/black text; dark = dark field/light text.
 	 */
+	import BotTrap from './BotTrap.svelte';
+
 	let email = $state('');
+	let website = $state('');
 	/** @type {'idle' | 'loading' | 'success' | 'error'} */
 	let status = $state('idle');
 
@@ -17,7 +20,7 @@
 			const res = await fetch('/api/subscribe', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-				body: JSON.stringify({ email: email.trim(), source: 'faf.one/site' })
+				body: JSON.stringify({ email: email.trim(), source: 'faf.one/site', website })
 			});
 			const data = await res.json().catch(() => ({}));
 			if (!res.ok || data?.subscribed === false) throw new Error(data?.error || 'fail');
@@ -37,6 +40,7 @@
 		<p class="ok">You're on the list.</p>
 	{:else}
 		<form class="row" onsubmit={handleSubmit}>
+			<BotTrap bind:value={website} />
 			<label class="label" for="site-loop-email">Stay in the loop:</label>
 			<input
 				id="site-loop-email"

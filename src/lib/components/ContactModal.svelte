@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { createEventDispatcher } from 'svelte';
+	import BotTrap from './BotTrap.svelte';
 
 	let { isOpen = $bindable(false) } = $props();
 
@@ -10,6 +11,7 @@
 	let name = $state('');
 	let category = $state('');
 	let company = $state('');
+	let website = $state('');
 	let showDetails = $state(false);
 	let sending = $state(false);
 	let success = $state(false);
@@ -45,7 +47,8 @@
 					message,
 					name: name || undefined,
 					category: category || undefined,
-					company: company || undefined
+					company: company || undefined,
+					website: website || undefined
 				})
 			});
 
@@ -88,6 +91,7 @@
 				<p class="modal-subtitle">Be part of the AI-context revolution ✨</p>
 
 				<form onsubmit={(e) => { e.preventDefault(); handleSubmit(); }}>
+					<BotTrap bind:value={website} />
 					<!-- Quick Fields -->
 					<div class="form-group">
 						<label for="email">Your Email *</label>

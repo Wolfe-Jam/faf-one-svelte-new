@@ -7,6 +7,8 @@
 import type { RequestHandler } from './$types';
 import { Resend } from 'resend';
 import { RESEND_API_KEY } from '$app/env/private';
+import { sendAutoReply } from '#lib/emails/auto-reply.js';
+import { allowPost, escapeHtml } from '#lib/emails/form-guard.js';
 
 // Lazy-initialize to avoid build-time errors
 let resend: Resend | null = null;
@@ -23,6 +25,8 @@ interface ContactFormData {
 	name?: string;
 	category?: string;
 	company?: string;
+	/** The bot trap: a person never sees it. */
+	website?: string;
 }
 
 function generateContactEmailHTML(data: ContactFormData): string {
@@ -104,13 +108,13 @@ function generateContactEmailHTML(data: ContactFormData): string {
 	<div class="content">
 		<div class="field">
 			<div class="label">From</div>
-			<div class="value">${data.email}</div>
+			<div class="value">${escapeHtml(data.email)}</div>
 		</div>
 
 		${data.name ? `
 		<div class="field">
 			<div class="label">Name</div>
-			<div class="value">${data.name}</div>
+			<div class="value">${escapeHtml(data.name)}</div>
 		</div>
 		` : ''}
 
@@ -122,18 +126,18 @@ function generateContactEmailHTML(data: ContactFormData): string {
 		${data.company ? `
 		<div class="field">
 			<div class="label">Company/Project</div>
-			<div class="value">${data.company}</div>
+			<div class="value">${escapeHtml(data.company)}</div>
 		</div>
 		` : ''}
 
 		<div class="message-box">
 			<div class="label">Message</div>
-			<div class="value">${data.message.replace(/\n/g, '<br>')}</div>
+			<div class="value">${escapeHtml(data.message).replace(/\n/g, '<br>')}</div>
 		</div>
 
 		<div class="footer">
 			<p>Sent from faf.one contact form</p>
-			<p>Reply directly to: <strong>${data.email}</strong></p>
+			<p>Reply directly to: <strong>${escapeHtml(data.email)}</strong></p>
 		</div>
 	</div>
 </body>
@@ -168,7 +172,7 @@ Reply to: ${data.email}
 	`.trim();
 }
 
-export const POST: RequestHandler = async ({ request }) => {
+export const POST: RequestHandler = async ({ request, getClientAddress }) => {
 	if (!RESEND_API_KEY) {
 		console.error('❌ RESEND_API_KEY not set');
 		return Response.json({
@@ -179,6 +183,7 @@ export const POST: RequestHandler = async ({ request }) => {
 
 	try {
 		const data: ContactFormData = await request.json();
+		if (data.website) return Response.json({ success: true, message: 'Message sent successfully' });
 
 		// Validate required fields
 		if (!data.email || !data.message) {
@@ -195,6 +200,12 @@ export const POST: RequestHandler = async ({ request }) => {
 				success: false,
 				error: 'Invalid email address'
 			}, { status: 400 });
+		}
+		if (!allowPost(getClientAddress)) {
+			return Response.json({
+				success: false,
+				error: 'Too many messages. Try again in an hour, or email team@faf.one.'
+			}, { status: 429 });
 		}
 
 		// Send email via Resend
@@ -224,34 +235,7 @@ export const POST: RequestHandler = async ({ request }) => {
 
 		console.log(`✅ Contact form email sent from ${data.email}, ID: ${emailData?.id}`);
 
-		// Send auto-reply to submitter
-		const firstName = data.name ? data.name.split(' ')[0] : null;
-		const greeting = firstName ? `Hey ${firstName}` : 'Hey';
-		client.emails.send({
-			from: 'James @ FAF <team@faf.one>',
-			to: data.email,
-			subject: 'Got your message',
-			html: `<!DOCTYPE html><html><body style="margin:0;padding:0;background:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
-<table width="100%" cellpadding="0" cellspacing="0" style="padding:40px 20px;">
-  <tr><td align="center">
-    <table width="560" cellpadding="0" cellspacing="0">
-      <tr><td style="padding-bottom:24px;">
-        <img src="https://faf.one/orange-smiley.svg" width="48" height="48" alt="FAF" style="display:block;" />
-      </td></tr>
-      <tr><td style="font-size:18px;font-weight:700;color:#111;padding-bottom:12px;">${greeting},</td></tr>
-      <tr><td style="font-size:15px;color:#444;line-height:1.6;padding-bottom:20px;">
-        Got your message — I'll get back to you shortly.<br><br>
-        In the meantime, the latest is always at <a href="https://faf.one/blog" style="color:#FF6B35;text-decoration:none;">faf.one/blog</a>.
-      </td></tr>
-      <tr><td style="font-size:14px;color:#888;border-top:1px solid #eee;padding-top:16px;">
-        — James<br>
-        <span style="color:#bbb;font-size:12px;">faf.one</span>
-      </td></tr>
-    </table>
-  </td></tr>
-</table>
-</body></html>`,
-		}).catch((err: Error) => console.warn('⚠️ Auto-reply failed (non-critical):', err.message));
+		await sendAutoReply(client, data.email, 'contact');
 
 		return Response.json({
 			success: true,
