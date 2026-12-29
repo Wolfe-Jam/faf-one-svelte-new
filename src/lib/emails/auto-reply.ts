@@ -12,7 +12,7 @@ import type { Resend } from 'resend';
 import { allow } from '#lib/rate-limit.js';
 
 const DAY = 24 * 60 * 60 * 1000;
-/** The visitor waits for the reply, but not longer than this. */
+/** The visitor waits for an email to go, but not longer than this. */
 const WAIT_MS = 5000;
 
 const REPLIES = {
@@ -49,22 +49,18 @@ const page = (body: string) => `<!DOCTYPE html><html><body style="margin:0;paddi
 </table>
 </body></html>`;
 
-/** Sends from team@faf.one. Returns what went wrong, or null; it never throws or hangs. */
-async function send(client: Resend, to: string, subject: string, body: string): Promise<string | null> {
+/** Sends one email. Returns what went wrong, or null; it never throws or hangs. */
+export async function sendMail(
+	client: Resend,
+	mail: { from: string; replyTo: string; to: string; subject: string; html: string }
+): Promise<string | null> {
 	let timer: ReturnType<typeof setTimeout> | undefined;
 	const late = new Promise<{ error: { message: string } }>((done) => {
 		timer = setTimeout(() => done({ error: { message: 'no answer in time' } }), WAIT_MS);
 	});
 	try {
 		// The Resend client returns its errors; only a network failure is thrown.
-		const mail = client.emails.send({
-			from: 'James @ FAF <team@faf.one>',
-			replyTo: 'team@faf.one',
-			to,
-			subject,
-			html: page(body)
-		});
-		const { error } = await Promise.race([mail, late]);
+		const { error } = await Promise.race([client.emails.send(mail), late]);
 		return error ? error.message : null;
 	} catch (err) {
 		return err instanceof Error ? err.message : String(err);
@@ -72,6 +68,9 @@ async function send(client: Resend, to: string, subject: string, body: string): 
 		clearTimeout(timer);
 	}
 }
+
+const send = (client: Resend, to: string, subject: string, body: string) =>
+	sendMail(client, { from: 'James @ FAF <team@faf.one>', replyTo: 'team@faf.one', to, subject, html: page(body) });
 
 export async function sendAutoReply(client: Resend, to: string, form: keyof typeof REPLIES): Promise<void> {
 	if (!allow(`reply:${form}:${String(to).toLowerCase()}`, 1, DAY)) return;

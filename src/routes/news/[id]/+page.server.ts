@@ -5,9 +5,9 @@
 import type { Actions, PageServerLoad } from './$types';
 import { Resend } from 'resend';
 import { RESEND_API_KEY } from '$app/env/private';
-import { escapeHtml } from '#lib/emails/form-guard.js';
+import { tellTeam } from '#lib/emails/team-note.js';
 import { newsDb } from '#lib/news/db.js';
-import { confirm, find, leave, type Subscriber } from '#lib/news/list.js';
+import { confirm, find, leave } from '#lib/news/list.js';
 
 export const prerender = false;
 
@@ -23,28 +23,11 @@ export const load: PageServerLoad = async ({ params, setHeaders }) => {
 	};
 };
 
-/** Tells team@ about a new confirmed subscriber. A failure is logged; the person is on the list either way. */
-async function tellTeam(person: Subscriber): Promise<void> {
-	if (!RESEND_API_KEY) return;
-	try {
-		const { error } = await new Resend(RESEND_API_KEY).emails.send({
-			from: 'FAF Subscribe <team@faf.one>',
-			replyTo: person.email,
-			to: 'team@faf.one',
-			subject: `[Subscribe] ${person.email}`,
-			html: `<p>New subscriber, confirmed: ${escapeHtml(person.email)}</p><p>Form: ${escapeHtml(person.source)}</p>`
-		});
-		if (error) console.warn('⚠️ Subscriber note not sent:', error.message);
-	} catch (err) {
-		console.warn('⚠️ Subscriber note not sent:', err instanceof Error ? err.message : err);
-	}
-}
-
 export const actions: Actions = {
 	confirm: async ({ params }) => {
 		const db = newsDb();
 		const person = db && (await confirm(db, params.id));
-		if (person) await tellTeam(person);
+		if (person && RESEND_API_KEY) await tellTeam(new Resend(RESEND_API_KEY), person, 'confirmed');
 		return { done: 'confirm' as const };
 	},
 	leave: async ({ params }) => {

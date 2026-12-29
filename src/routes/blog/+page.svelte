@@ -1,6 +1,7 @@
 <script>
 	import { posts } from '#lib/blog-posts.js';
 	import BotTrap from '#lib/components/BotTrap.svelte';
+	import { thanks } from '#lib/news/words.js';
 
 	let view = $state('list');
 	let sortBy = $state('newest');
@@ -10,7 +11,7 @@
 	let website = $state('');
 	/** @type {'idle' | 'loading' | 'success' | 'error'} */
 	let subStatus = $state('idle');
-	let mustConfirm = $state(false);
+	let said = $state('');
 
 	async function handleBlogSub(e) {
 		e.preventDefault();
@@ -24,7 +25,7 @@
 			});
 			const data = await res.json().catch(() => ({}));
 			if (!res.ok || data?.subscribed === false) throw new Error(data?.error || 'fail');
-			mustConfirm = data?.confirm === true;
+			said = thanks(data);
 			subStatus = 'success';
 			subEmail = '';
 		} catch {
@@ -115,7 +116,7 @@
 		<!-- Hero subscribe: long page — footer strip is wrong place for /blog index -->
 		<div class="blog-hero-sub">
 			{#if subStatus === 'success'}
-				<p class="blog-hero-ok">{mustConfirm ? 'Almost there: check your email and confirm.' : "You're on the list."}</p>
+				<p class="blog-hero-ok">{said}</p>
 			{:else}
 				<form class="blog-hero-row" onsubmit={handleBlogSub}>
 					<BotTrap bind:value={website} />

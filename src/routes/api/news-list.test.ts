@@ -2,16 +2,18 @@ import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { NewsDb } from '../../lib/news/list';
+import { thanks } from '../../lib/news/words';
 import { env } from './workers.stub';
 
 type Mail = { to: string; subject: string; html: string };
 const sent: Mail[] = [];
 let refuse: (mail: Mail) => boolean;
+let hang: (mail: Mail) => boolean;
 vi.mock('resend', () => ({
 	Resend: class {
 		emails = {
 			send: async (mail: Mail) => {
-				await new Promise((r) => setTimeout(r, 5));
+				await new Promise((r) => hang(mail) || setTimeout(r, 5));
 				if (refuse(mail)) return { data: null, error: { message: 'refused' } };
 				sent.push(mail);
 				return { data: { id: '1' }, error: null };
@@ -60,6 +62,7 @@ beforeEach(() => {
 	for (const k of ['log', 'warn', 'error'] as const) vi.spyOn(console, k).mockImplementation(() => {});
 	sent.length = 0;
 	refuse = () => false;
+	hang = () => false;
 	address = `person${++visitor}@example.com`;
 	sqlite = new DatabaseSync(':memory:');
 	sqlite.exec(readFileSync('migrations/0001_news.sql', 'utf8'));
@@ -67,11 +70,14 @@ beforeEach(() => {
 });
 
 describe('signing up', () => {
-	it('saves them as not confirmed, and emails only them, with their link', async () => {
+	it('saves them as not confirmed, and emails them their link, and tells the team who is waiting', async () => {
 		const res = await post(address.toUpperCase());
 		expect(await res.json()).toMatchObject({ subscribed: true, confirm: true });
 		expect(rows()).toMatchObject([{ email: address, source: 'test form', confirmed_at: null }]);
-		expect(sent.map((m) => [m.to, m.subject])).toEqual([[address, 'Confirm your sign-up for FAF news']]);
+		expect(sent.map((m) => [m.to, m.subject])).toEqual([
+			[address, 'Confirm your sign-up for FAF news'],
+			['team@faf.one', `[Subscribe] waiting to confirm: ${address}`]
+		]);
 		expect(sent[0].html).toContain(`https://faf.one/news/${id()}`);
 		expect(id()).toMatch(/^[0-9a-f-]{36}$/);
 	});
@@ -79,10 +85,12 @@ describe('signing up', () => {
 	it('emails an address once a day, even for sign-ups at the same moment', async () => {
 		const all = await Promise.all([post(), post(), post(address.toUpperCase())]);
 		expect(all.map((r) => r.status)).toEqual([200, 200, 200]);
-		expect(sent).toHaveLength(1);
+		const theirs = () => sent.filter((m) => m.to === address);
+		expect(theirs()).toHaveLength(1);
+		expect(sent).toHaveLength(2);
 		sqlite.exec(`UPDATE subscribers SET mailed_at = mailed_at - ${DAY}`);
 		await post();
-		expect(sent).toHaveLength(2);
+		expect(theirs()).toHaveLength(2);
 		expect(rows()).toHaveLength(1);
 	});
 
@@ -113,7 +121,7 @@ describe('no sign-up is lost', () => {
 		const res = await post();
 		expect(res.status).toBe(200);
 		expect(await res.json()).not.toHaveProperty('confirm');
-		expect(sent.some((m) => m.to === 'team@faf.one' && m.subject.includes(address))).toBe(true);
+		expect(sent.some((m) => m.to === 'team@faf.one' && m.subject === `[Subscribe] add by hand: ${address}`)).toBe(true);
 	};
 
 	it('tells team@ when the confirm email is refused, and the next try sends at once', async () => {
@@ -122,7 +130,7 @@ describe('no sign-up is lost', () => {
 		refuse = () => false;
 		sent.length = 0;
 		expect(await (await post()).json()).toHaveProperty('confirm', true);
-		expect(sent.map((m) => m.to)).toEqual([address]);
+		expect(sent.map((m) => m.to)).toEqual([address, 'team@faf.one']);
 	});
 	it('tells team@ when the database fails', async () => {
 		sqlite.exec('DROP TABLE subscribers');
@@ -132,6 +140,11 @@ describe('no sign-up is lost', () => {
 		delete env.NEWS_DB;
 		await teamToldAndNotAskedToConfirm();
 	});
+});
+
+it('says what happened, and never that they are on the list before they are', () => {
+	expect(thanks({ confirm: true })).toBe('Almost there: check your email (and spam) and confirm.');
+	expect(thanks({})).toBe("Thanks, we've got your sign-up.");
 });
 
 describe('the link', () => {
@@ -149,7 +162,7 @@ describe('the link', () => {
 		await press('confirm', id());
 		await press('confirm', id());
 		expect((await open(id())).state).toBe('on');
-		expect(sent.map((m) => [m.to, m.subject])).toEqual([['team@faf.one', `[Subscribe] ${address}`]]);
+		expect(sent.map((m) => [m.to, m.subject])).toEqual([['team@faf.one', `[Subscribe] confirmed: ${address}`]]);
 	});
 
 	it('still confirms when the note to the team is refused', async () => {
@@ -158,6 +171,17 @@ describe('the link', () => {
 		await press('confirm', id());
 		expect((await open(id())).state).toBe('on');
 	});
+
+	it('answers within 5 seconds when the note to the team hangs', async () => {
+		await post();
+		vi.useFakeTimers();
+		hang = () => true;
+		const pressed = press('confirm', id());
+		await vi.advanceTimersByTimeAsync(5100);
+		vi.useRealTimers();
+		expect(await pressed).toEqual({ done: 'confirm' });
+		expect((await open(id())).state).toBe('on');
+	}, 3000);
 
 	it('leaves: the address is gone, and only that one', async () => {
 		await post();
