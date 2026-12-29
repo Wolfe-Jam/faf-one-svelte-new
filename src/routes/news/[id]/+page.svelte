@@ -56,8 +56,8 @@
 		cursor: pointer;
 	}
 	button.go {
-		background: #ff6b35;
-		border-color: #ff6b35;
-		color: #111;
+		background: var(--faf-orange);
+		border-color: var(--faf-orange);
+		color: var(--faf-on-accent);
 	}
 </style>

@@ -96,7 +96,7 @@ export async function sendNewsLink(client: Resend, to: { id: string; email: stri
 		to.email,
 		'Confirm your sign-up for FAF news',
 		`Please confirm that you'd like FAF news by email.<br><br>
-        <a href="${link}" style="display:inline-block;background:#FF6B35;color:#111;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:6px;">Confirm my sign-up</a><br><br>
+        <a href="${link}" style="display:inline-block;background:#FF6B35;color:#fff;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:6px;">Confirm my sign-up</a><br><br>
         Didn't sign up? Ignore this email and you won't be added.`
 	);
 }
