@@ -5,9 +5,15 @@
  * running never goes out. It never fails the form: the team already has the message by then.
  *
  * Anyone can type any address into a form, so the reply carries none of the visitor's own words
- * (not even a name): it can't be used to send someone else's message from team@faf.one.
+ * (not even a name): it can't be used to send someone else's message from team@faf.one. Each
+ * address gets one a day from each form.
  */
 import type { Resend } from 'resend';
+import { allow } from '#lib/rate-limit.js';
+
+const DAY = 24 * 60 * 60 * 1000;
+/** The visitor waits for the reply, but not longer than this. */
+const WAIT_MS = 5000;
 
 const REPLIES = {
 	contact: {
@@ -44,17 +50,25 @@ const page = (body: string) => `<!DOCTYPE html><html><body style="margin:0;paddi
 </body></html>`;
 
 export async function sendAutoReply(client: Resend, to: string, form: keyof typeof REPLIES): Promise<void> {
+	if (!allow(`reply:${form}:${String(to).toLowerCase()}`, 1, DAY)) return;
+	let timer: ReturnType<typeof setTimeout> | undefined;
+	const late = new Promise<{ error: { message: string } }>((done) => {
+		timer = setTimeout(() => done({ error: { message: 'no answer in time' } }), WAIT_MS);
+	});
 	try {
 		// The Resend client returns its errors; only a network failure is thrown.
-		const { error } = await client.emails.send({
+		const send = client.emails.send({
 			from: 'James @ FAF <team@faf.one>',
 			replyTo: 'team@faf.one',
 			to,
 			subject: REPLIES[form].subject,
 			html: page(REPLIES[form].html)
 		});
+		const { error } = await Promise.race([send, late]);
 		if (error) console.warn(`⚠️ Auto-reply failed (${form}):`, error.message);
 	} catch (err) {
 		console.warn(`⚠️ Auto-reply failed (${form}):`, err instanceof Error ? err.message : err);
+	} finally {
+		clearTimeout(timer);
 	}
 }

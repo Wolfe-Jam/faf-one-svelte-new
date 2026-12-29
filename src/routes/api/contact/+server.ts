@@ -7,7 +7,8 @@
 import type { RequestHandler } from './$types';
 import { Resend } from 'resend';
 import { RESEND_API_KEY } from '$app/env/private';
-import { sendAutoReply } from '#lib/emails/auto-reply';
+import { sendAutoReply } from '#lib/emails/auto-reply.js';
+import { allowPost, escapeHtml } from '#lib/emails/form-guard.js';
 
 // Lazy-initialize to avoid build-time errors
 let resend: Resend | null = null;
@@ -24,6 +25,8 @@ interface ContactFormData {
 	name?: string;
 	category?: string;
 	company?: string;
+	/** The bot trap: a person never sees it. */
+	website?: string;
 }
 
 function generateContactEmailHTML(data: ContactFormData): string {
@@ -105,13 +108,13 @@ function generateContactEmailHTML(data: ContactFormData): string {
 	<div class="content">
 		<div class="field">
 			<div class="label">From</div>
-			<div class="value">${data.email}</div>
+			<div class="value">${escapeHtml(data.email)}</div>
 		</div>
 
 		${data.name ? `
 		<div class="field">
 			<div class="label">Name</div>
-			<div class="value">${data.name}</div>
+			<div class="value">${escapeHtml(data.name)}</div>
 		</div>
 		` : ''}
 
@@ -123,18 +126,18 @@ function generateContactEmailHTML(data: ContactFormData): string {
 		${data.company ? `
 		<div class="field">
 			<div class="label">Company/Project</div>
-			<div class="value">${data.company}</div>
+			<div class="value">${escapeHtml(data.company)}</div>
 		</div>
 		` : ''}
 
 		<div class="message-box">
 			<div class="label">Message</div>
-			<div class="value">${data.message.replace(/\n/g, '<br>')}</div>
+			<div class="value">${escapeHtml(data.message).replace(/\n/g, '<br>')}</div>
 		</div>
 
 		<div class="footer">
 			<p>Sent from faf.one contact form</p>
-			<p>Reply directly to: <strong>${data.email}</strong></p>
+			<p>Reply directly to: <strong>${escapeHtml(data.email)}</strong></p>
 		</div>
 	</div>
 </body>
@@ -169,7 +172,7 @@ Reply to: ${data.email}
 	`.trim();
 }
 
-export const POST: RequestHandler = async ({ request }) => {
+export const POST: RequestHandler = async ({ request, getClientAddress }) => {
 	if (!RESEND_API_KEY) {
 		console.error('❌ RESEND_API_KEY not set');
 		return Response.json({
@@ -180,6 +183,7 @@ export const POST: RequestHandler = async ({ request }) => {
 
 	try {
 		const data: ContactFormData = await request.json();
+		if (data.website) return Response.json({ success: true, message: 'Message sent successfully' });
 
 		// Validate required fields
 		if (!data.email || !data.message) {
@@ -196,6 +200,12 @@ export const POST: RequestHandler = async ({ request }) => {
 				success: false,
 				error: 'Invalid email address'
 			}, { status: 400 });
+		}
+		if (!allowPost(getClientAddress)) {
+			return Response.json({
+				success: false,
+				error: 'Too many messages. Try again in an hour, or email team@faf.one.'
+			}, { status: 429 });
 		}
 
 		// Send email via Resend

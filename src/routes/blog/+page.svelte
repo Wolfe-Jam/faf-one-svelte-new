@@ -1,11 +1,13 @@
 <script>
 	import { posts } from '#lib/blog-posts.js';
+	import BotTrap from '#lib/components/BotTrap.svelte';
 
 	let view = $state('list');
 	let sortBy = $state('newest');
 
 	// Compact hero subscribe — list page is too long for footer-only capture
 	let subEmail = $state('');
+	let website = $state('');
 	/** @type {'idle' | 'loading' | 'success' | 'error'} */
 	let subStatus = $state('idle');
 
@@ -17,7 +19,7 @@
 			const res = await fetch('/api/subscribe', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-				body: JSON.stringify({ email: subEmail.trim(), source: 'faf.one/blog' })
+				body: JSON.stringify({ email: subEmail.trim(), source: 'faf.one/blog', website })
 			});
 			const data = await res.json().catch(() => ({}));
 			if (!res.ok || data?.subscribed === false) throw new Error(data?.error || 'fail');
@@ -114,6 +116,7 @@
 				<p class="blog-hero-ok">You're on the list.</p>
 			{:else}
 				<form class="blog-hero-row" onsubmit={handleBlogSub}>
+					<BotTrap bind:value={website} />
 					<input
 						type="email"
 						bind:value={subEmail}

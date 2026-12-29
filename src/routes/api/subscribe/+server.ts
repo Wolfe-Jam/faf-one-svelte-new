@@ -10,7 +10,8 @@
 import type { RequestHandler } from './$types';
 import { Resend } from 'resend';
 import { RESEND_API_KEY } from '$app/env/private';
-import { sendAutoReply } from '#lib/emails/auto-reply';
+import { sendAutoReply } from '#lib/emails/auto-reply.js';
+import { allowPost, escapeHtml } from '#lib/emails/form-guard.js';
 
 /** Same Formspree form as downloads — backup if Resend send fails. */
 const FORMSPREE_URL = 'https://formspree.io/f/xnngaegg';
@@ -66,8 +67,8 @@ async function notifyTeam(client: Resend, email: string, source: string): Promis
 		html: `
 <!DOCTYPE html><html><body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#333;max-width:560px;margin:0 auto;padding:20px;">
   <h2 style="color:#FF6B35;margin:0 0 16px;">New signup</h2>
-  <p style="margin:0 0 8px;"><strong>Email:</strong> <a href="mailto:${email}">${email}</a></p>
-  <p style="margin:0 0 8px;"><strong>Source:</strong> ${source}</p>
+  <p style="margin:0 0 8px;"><strong>Email:</strong> <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></p>
+  <p style="margin:0 0 8px;"><strong>Source:</strong> ${escapeHtml(source)}</p>
   <p style="margin:0;color:#888;font-size:13px;">${new Date().toISOString()}</p>
 </body></html>`.trim()
 	});
@@ -76,14 +77,18 @@ async function notifyTeam(client: Resend, email: string, source: string): Promis
 	return { ok: true };
 }
 
-export const POST: RequestHandler = async ({ request }) => {
+export const POST: RequestHandler = async ({ request, getClientAddress }) => {
 	try {
 		const body = await request.json().catch(() => ({}));
+		if (body.website) return Response.json({ message: 'Subscribed!', subscribed: true });
 		const email = typeof body.email === 'string' ? body.email.trim() : '';
-		const source = typeof body.source === 'string' ? body.source : 'faf.one/subscribe';
+		const source = typeof body.source === 'string' ? body.source.slice(0, 100) : 'faf.one/subscribe';
 
 		if (!email || !EMAIL_RE.test(email)) {
 			return Response.json({ error: 'Invalid email address' }, { status: 400 });
+		}
+		if (!allowPost(getClientAddress)) {
+			return Response.json({ error: 'Too many sign-ups. Try again in an hour.' }, { status: 429 });
 		}
 
 		const client = getResend();
