@@ -5,6 +5,18 @@
 
 export const posts = [
 	{
+		slug: 'blog/one-word-edition',
+		title: 'The One Word Edition',
+		version: 'faf-cli v8.19.0',
+		date: 'December 29, 2026',
+		timestamp: '2026-12-29',
+		excerpt:
+			"Type faf in any project: it writes project.faf from the repo, scores it, and asks if you'd like to take it to 100%.",
+		emoji: '☝️',
+		category: 'Release',
+		ticker: 'The One Word Edition — type faf: project.faf written, scored, and the way to 100% offered'
+	},
+	{
 		slug: 'blog/fafhub-soft-launch',
 		title: "fafHub is live: GitHub hosts the code, fafHub hosts its context",
 		date: 'December 28, 2026',
