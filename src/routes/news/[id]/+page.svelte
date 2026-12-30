@@ -16,8 +16,11 @@
 		<p class="small">Not you? Close this page and you won't be added.</p>
 	{:else if data.state === 'on'}
 		<p>{form?.done === 'confirm' ? "Thank you, you're on the list." : "You're on the list."}</p>
-		<form method="POST" action="?/leave"><button>Unsubscribe</button></form>
-		<p class="small">Unsubscribing deletes your address from this list.</p>
+		<!-- Well below where Confirm was, so a double-click on Confirm can't land on it. -->
+		<form class="leave" method="POST" action="?/leave">
+			<p class="small">Want to leave? This deletes your address from this list.</p>
+			<button class="link">Unsubscribe</button>
+		</form>
 	{:else if form?.done === 'leave'}
 		<p>You're off the list, and your address is deleted from it.</p>
 	{:else}
@@ -45,6 +48,9 @@
 		font-size: 0.9rem;
 		margin-top: 20px;
 	}
+	.leave .small {
+		margin-bottom: 8px;
+	}
 	button {
 		font: inherit;
 		font-weight: 700;
@@ -54,6 +60,15 @@
 		background: transparent;
 		color: inherit;
 		cursor: pointer;
+	}
+	.leave {
+		margin-top: 140px;
+	}
+	button.link {
+		padding: 0;
+		border: 0;
+		font-weight: 400;
+		text-decoration: underline;
 	}
 	button.go {
 		background: var(--faf-orange);
