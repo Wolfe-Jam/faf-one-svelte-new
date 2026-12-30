@@ -2,3 +2,9 @@ name = "faf-one"
 compatibility_date = "2024-09-23"
 compatibility_flags = ["nodejs_compat"]
 pages_build_output_dir = ".svelte-kit/cloudflare"
+
+# The FAF news list (src/lib/news). Table: migrations/0001_news.sql
+[[d1_databases]]
+binding = "NEWS_DB"
+database_name = "faf-news"
+database_id = "39190db3-c3f2-4241-b32d-457b276a1494"
