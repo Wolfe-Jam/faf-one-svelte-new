@@ -9,7 +9,7 @@
 <main class="legal-page">
 	<div class="container">
 		<h1>Privacy Policy</h1>
-		<p class="last-updated">Last Updated: October 19, 2026</p>
+		<p class="last-updated">Last Updated: December 29, 2026</p>
 
 		<section class="promise">
 			<p class="promise-lead">Your code and context stay on your machine.</p>
@@ -53,7 +53,8 @@
 			<h3>faf.one</h3>
 			<ul>
 				<li>Cloudflare hosts it and counts visits without cookies. Serving pages means it processes request data, such as your IP address</li>
-				<li>If you sign up or use the contact form: your email, via Formspree and Resend</li>
+				<li>If you use the contact form: your email and message, via Resend</li>
+				<li>If you sign up for news: your email, the date and the form you used, in our own list on Cloudflare. Nobody is on the list until they press Confirm in the email we send. If you don't confirm, your address is deleted after 7 days, at the next sign-up. Unsubscribe and your address is deleted from the list</li>
 				<li>FAFb Drive: if you request access, we email you a password through Resend. Signing in sets a sign-in cookie for 14 days</li>
 				<li>If you buy FAF Pro or n8n.faf: Stripe takes the payment, and we keep a license record (email, license key, Stripe customer ID) in Supabase</li>
 				<li>Some pages show GitHub's Sponsors button, loaded from github.com</li>
@@ -94,7 +95,7 @@
 			<ul>
 				<li><strong>Cloudflare:</strong> hosting, visit counts (no cookies), and bot protection</li>
 				<li><strong>Google Cloud:</strong> the gemini-faf-mcp hosted service</li>
-				<li><strong>Formspree:</strong> email signup</li>
+				<li><strong>Formspree:</strong> email signup, only as a backup</li>
 				<li><strong>Resend:</strong> email delivery</li>
 				<li><strong>Stripe:</strong> payments — we never see your card details</li>
 				<li><strong>Supabase:</strong> license records</li>

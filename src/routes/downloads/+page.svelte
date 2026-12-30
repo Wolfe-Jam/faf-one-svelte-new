@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import BotTrap from '#lib/components/BotTrap.svelte';
+	import { thanks } from '#lib/news/words.js';
 	import {
 		npmPackages,
 		pypiPackages,
@@ -16,6 +18,8 @@
 	let isVisible = $state(false);
 	let copiedIndex = $state(-1);
 	let email = $state('');
+	let website = $state('');
+	let said = $state('');
 	let emailStatus = $state('');
 	let isSubmitting = $state(false);
 
@@ -47,20 +51,15 @@
 		isSubmitting = true;
 		emailStatus = 'sending';
 		try {
-			const response = await fetch('https://formspree.io/f/xnngaegg', {
+			const response = await fetch('/api/subscribe', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({
-					email,
-					type: 'Downloads Hub Signup',
-					timestamp: new Date().toISOString(),
-					source: 'faf.one/downloads'
-				})
+				body: JSON.stringify({ email: email.trim(), source: 'faf.one/downloads', website })
 			});
 			if (!response.ok) throw new Error('fail');
+			said = thanks(await response.json());
 			emailStatus = 'success';
 			email = '';
-			setTimeout(() => { emailStatus = ''; }, 5000);
 		} catch {
 			emailStatus = 'error';
 		} finally {
@@ -291,6 +290,7 @@
 					<h3>Get Notified</h3>
 					<p>New packages, milestones, and releases.</p>
 					<form class="email-form" onsubmit={handleEmail}>
+						<BotTrap bind:value={website} />
 						<input
 							type="email"
 							bind:value={email}
@@ -304,7 +304,7 @@
 						</button>
 					</form>
 					{#if emailStatus === 'success'}
-						<p class="email-ok">Subscribed.</p>
+						<p class="email-ok">{said}</p>
 					{:else if emailStatus === 'error'}
 						<p class="email-err">Something went wrong. Try again.</p>
 					{/if}

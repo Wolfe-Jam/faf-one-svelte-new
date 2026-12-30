@@ -1,8 +1,9 @@
 /**
  * 📧 Email Subscribe Endpoint
  *
- * Simple model (no Resend Audience): notify team@ via Resend send,
- * then a short auto-reply to the subscriber. Formspree is backup only.
+ * Saves the sign-up in our own list and emails the person a link to confirm it (/news/<id>);
+ * team@ hears now, and again once they have. If the list or that email fails, team@ is told to
+ * add them by hand and the person gets a short reply, so no sign-up is lost. Formspree is backup only.
  *
  * Same spine as contact: RESEND_API_KEY + team@faf.one inbox.
  */
@@ -10,12 +11,14 @@
 import type { RequestHandler } from './$types';
 import { Resend } from 'resend';
 import { RESEND_API_KEY } from '$app/env/private';
-import { sendAutoReply } from '#lib/emails/auto-reply.js';
-import { allowPost, escapeHtml } from '#lib/emails/form-guard.js';
+import { sendAutoReply, sendNewsLink } from '#lib/emails/auto-reply.js';
+import { allowPost } from '#lib/emails/form-guard.js';
+import { tellTeam } from '#lib/emails/team-note.js';
+import { newsDb } from '#lib/news/db.js';
+import { notMailed, signUp } from '#lib/news/list.js';
 
-/** Same Formspree form as downloads — backup if Resend send fails. */
+/** Backup if Resend fails. */
 const FORMSPREE_URL = 'https://formspree.io/f/xnngaegg';
-const TEAM = 'team@faf.one';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 let resend: Resend | null = null;
@@ -48,33 +51,24 @@ async function subscribeFormspree(email: string, source: string): Promise<{ ok: 
 	return { ok: true };
 }
 
-/** Notify team@ — one email per signup. Search Gmail for [Subscribe]. */
-async function notifyTeam(client: Resend, email: string, source: string): Promise<{ ok: boolean; error?: string }> {
-	const { error } = await client.emails.send({
-		from: 'FAF Subscribe <team@faf.one>',
-		replyTo: email,
-		to: TEAM,
-		subject: `[Subscribe] ${email}`,
-		text: [
-			'New signup',
-			'',
-			`Email: ${email}`,
-			`Source: ${source}`,
-			`When: ${new Date().toISOString()}`,
-			'',
-			'Reply-To is the subscriber.'
-		].join('\n'),
-		html: `
-<!DOCTYPE html><html><body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#333;max-width:560px;margin:0 auto;padding:20px;">
-  <h2 style="color:#FF6B35;margin:0 0 16px;">New signup</h2>
-  <p style="margin:0 0 8px;"><strong>Email:</strong> <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></p>
-  <p style="margin:0 0 8px;"><strong>Source:</strong> ${escapeHtml(source)}</p>
-  <p style="margin:0;color:#888;font-size:13px;">${new Date().toISOString()}</p>
-</body></html>`.trim()
-	});
-
-	if (error) return { ok: false, error: error.message };
-	return { ok: true };
+/** True once the sign-up is saved and its email has gone (or already went today). */
+async function saveSignUp(client: Resend, email: string, source: string): Promise<boolean> {
+	const db = newsDb();
+	if (!db) return false;
+	try {
+		const person = await signUp(db, email, source);
+		if (!person) return true;
+		const error = await sendNewsLink(client, person);
+		if (!error) {
+			if (!person.confirmed_at) await tellTeam(client, person, 'waiting to confirm');
+			return true;
+		}
+		console.error('❌ News link not sent:', error);
+		await notMailed(db, person.id);
+	} catch (err) {
+		console.error('❌ News list failed:', err instanceof Error ? err.message : err);
+	}
+	return false;
 }
 
 export const POST: RequestHandler = async ({ request, getClientAddress }) => {
@@ -93,13 +87,13 @@ export const POST: RequestHandler = async ({ request, getClientAddress }) => {
 
 		const client = getResend();
 		if (client) {
-			const team = await notifyTeam(client, email, source);
-			if (team.ok) {
+			if (await saveSignUp(client, email, source)) {
+				return Response.json({ message: 'Check your email', subscribed: true, confirm: true });
+			}
+			if (!(await tellTeam(client, { email, source }, 'add by hand'))) {
 				await sendAutoReply(client, email, 'subscribe');
-				console.log(`✅ New subscriber (Resend → team@): ${email} from ${source}`);
 				return Response.json({ message: 'Subscribed!', subscribed: true, via: 'resend' });
 			}
-			console.error('❌ Resend subscribe notify failed:', team.error);
 		}
 
 		// Backup
@@ -109,7 +103,6 @@ export const POST: RequestHandler = async ({ request, getClientAddress }) => {
 			return Response.json({ error: 'Failed to subscribe' }, { status: 500 });
 		}
 
-		console.log(`✅ New subscriber (Formspree): ${email} from ${source}`);
 		return Response.json({ message: 'Subscribed!', subscribed: true, via: 'formspree' });
 	} catch (error) {
 		console.error('❌ Subscribe error:', error);

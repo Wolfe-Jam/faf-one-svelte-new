@@ -5,11 +5,13 @@
 	 * Theme-aware: light = white field/black text; dark = dark field/light text.
 	 */
 	import BotTrap from './BotTrap.svelte';
+	import { thanks } from '#lib/news/words.js';
 
 	let email = $state('');
 	let website = $state('');
 	/** @type {'idle' | 'loading' | 'success' | 'error'} */
 	let status = $state('idle');
+	let said = $state('');
 
 	/** @param {Event} e */
 	async function handleSubmit(e) {
@@ -24,6 +26,7 @@
 			});
 			const data = await res.json().catch(() => ({}));
 			if (!res.ok || data?.subscribed === false) throw new Error(data?.error || 'fail');
+			said = thanks(data);
 			status = 'success';
 			email = '';
 		} catch {
@@ -37,7 +40,7 @@
 
 <div class="loop">
 	{#if status === 'success'}
-		<p class="ok">You're on the list.</p>
+		<p class="ok">{said}</p>
 	{:else}
 		<form class="row" onsubmit={handleSubmit}>
 			<BotTrap bind:value={website} />
