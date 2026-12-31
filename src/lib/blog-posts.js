@@ -5,6 +5,18 @@
 
 export const posts = [
 	{
+		slug: 'blog/facts-edition',
+		title: 'The Facts Edition',
+		version: 'faf-cli v8.20.0',
+		date: 'December 30, 2026',
+		timestamp: '2026-12-30',
+		excerpt:
+			'faf check --facts tests project.faf against the repo: each fact matches, is a question for you, or is one only you can confirm.',
+		emoji: '🔎',
+		category: 'Release',
+		ticker: 'The Facts Edition — faf check --facts tests project.faf against the repo'
+	},
+	{
 		slug: 'blog/one-word-edition',
 		title: 'The One Word Edition',
 		version: 'faf-cli v8.19.0',
