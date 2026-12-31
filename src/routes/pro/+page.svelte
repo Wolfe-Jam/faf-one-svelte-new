@@ -11,16 +11,6 @@
 	}
 
 	$effect(() => { loadFriendsCount(); });
-
-	function selectPlan(plan: string) {
-		if (plan === 'monthly') {
-			window.open('https://buy.stripe.com/9B6eVfakl5V48j12IEbV60j', '_blank');
-		} else if (plan === 'annual') {
-			window.open('https://buy.stripe.com/4gM8wR789bfofLt2IEbV60l', '_blank');
-		} else if (plan === 'global') {
-			window.open('https://buy.stripe.com/dRm14pakl83c56P5UQbV60m', '_blank');
-		}
-	}
 </script>
 
 <svelte:head>
@@ -131,7 +121,7 @@
 		<!-- ============ SHARED: Pricing ============ -->
 		<section class="pricing">
 			<h2 class="section-title">Early-Adopter Pricing</h2>
-			<p class="pricing-note">Unlimited projects. Lock in these rates forever.</p>
+			<p class="pricing-note">New subscriptions are paused while we set up licensing. Already subscribed? Email <a href="mailto:team@faf.one" class="team-link">team@faf.one</a>.</p>
 
 			<div class="pricing-grid">
 				<!-- Monthly -->
@@ -149,9 +139,6 @@
 						<li>Unlimited projects</li>
 						<li>Cancel anytime</li>
 					</ul>
-					<button class="cta-btn" onclick={() => selectPlan('monthly')}>
-						Get Pro &mdash; $3/mo
-					</button>
 				</div>
 
 				<!-- Annual (recommended) -->
@@ -170,9 +157,6 @@
 						<li>Lock in the lowest rate</li>
 						<li>Annual billing</li>
 					</ul>
-					<button class="cta-btn cta-primary" onclick={() => selectPlan('annual')}>
-						Get Pro &mdash; $19/yr
-					</button>
 				</div>
 
 				<!-- Founding Member — Friends of FAF -->
@@ -197,9 +181,6 @@
 							<div class="friends-fill" style="width: {(friendsClaimed / FRIENDS_TOTAL) * 100}%"></div>
 						</div>
 					</div>
-					<button class="cta-btn cta-global" onclick={() => selectPlan('global')}>
-						Get Founding Access &mdash; $29/yr
-					</button>
 				</div>
 			</div>
 		</section>
@@ -212,7 +193,7 @@
 					<div class="step-number">1</div>
 					<div class="step-content">
 						<h4>Subscribe</h4>
-						<p>Pick a plan above. You'll get a license key via email.</p>
+						<p>New subscriptions are paused for now.</p>
 					</div>
 				</div>
 				<div class="step">
@@ -832,47 +813,6 @@
 
 	.features li:last-child {
 		border-bottom: none;
-	}
-
-	.cta-btn {
-		width: 100%;
-		padding: 0.9rem 1.5rem;
-		background: rgba(255, 255, 255, 0.08);
-		border: 2px solid #555;
-		color: #f5f5dc;
-		border-radius: 8px;
-		font-weight: 700;
-		font-size: 0.95rem;
-		cursor: pointer;
-		transition: all 0.2s;
-	}
-
-	.cta-btn:hover {
-		background: rgba(255, 255, 255, 0.12);
-		border-color: #888;
-		transform: translateY(-1px);
-	}
-
-	.cta-btn.cta-primary {
-		background: rgba(0, 212, 212, 0.15);
-		border-color: #00d4d4;
-		color: #00d4d4;
-	}
-
-	.cta-btn.cta-primary:hover {
-		background: rgba(0, 212, 212, 0.25);
-		border-color: #00ffff;
-	}
-
-	.cta-btn.cta-global {
-		background: rgba(70, 130, 180, 0.15);
-		border-color: #4682B4;
-		color: #4682B4;
-	}
-
-	.cta-btn.cta-global:hover {
-		background: rgba(70, 130, 180, 0.25);
-		border-color: #5A9AC8;
 	}
 
 	/* How it works */
