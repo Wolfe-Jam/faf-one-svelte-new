@@ -1,0 +1,45 @@
+name: Checks
+
+# Every PR: the tests, and the same build the deploy runs. Merging deploys faf.one,
+# so a site that doesn't build should be caught here first.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A newer push to the same PR replaces the run in progress.
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: 'npm'
+      - run: npm ci
+      # Writes the TypeScript settings the tests read; a build does this by itself.
+      - run: npx svelte-kit sync
+      - run: npm run test:api
+      - run: npm run test:webmcp
+
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: 'npm'
+      - run: npm ci
+      - name: Theme contrast gate
+        run: python3 scripts/theme-contrast-audit.py --ci
+      - run: npm run build
