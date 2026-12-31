@@ -25,6 +25,8 @@ jobs:
           node-version: '24'
           cache: 'npm'
       - run: npm ci
+      # Writes the TypeScript settings the tests read; a build does this by itself.
+      - run: npx svelte-kit sync
       - run: npm run test:api
       - run: npm run test:webmcp
 
