@@ -40,7 +40,7 @@ Comments · suggestions welcome.`;
 	<meta property="og:image:height" content="630" />
 	<meta
 		property="og:image:alt"
-		content="faf-cli v8.20.0, The Facts Edition: filled is not true. faf check --facts tests project.faf against the repo."
+		content="faf-cli v8.20.0, The Facts Edition: filled is not always true. faf check --facts tests project.faf against the repo."
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:site" content="@wolfe_jam" />
@@ -53,7 +53,7 @@ Comments · suggestions welcome.`;
 	<meta name="twitter:image" content="https://faf.one/blog/facts-edition-hero.png" />
 	<meta
 		name="twitter:image:alt"
-		content="faf-cli v8.20.0, The Facts Edition: filled is not true. faf check --facts tests project.faf against the repo."
+		content="faf-cli v8.20.0, The Facts Edition: filled is not always true. faf check --facts tests project.faf against the repo."
 	/>
 </svelte:head>
 
@@ -77,7 +77,7 @@ Comments · suggestions welcome.`;
 	<div class="hero-image">
 		<img
 			src="/blog/facts-edition-hero.png"
-			alt="faf-cli v8.20.0, The Facts Edition: filled is not true. faf check --facts tests project.faf against the repo."
+			alt="faf-cli v8.20.0, The Facts Edition: filled is not always true. faf check --facts tests project.faf against the repo."
 			width="1200"
 			height="630"
 		/>
